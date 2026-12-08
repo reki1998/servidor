@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cicatriz Roja — Estado y Ranking</title>
+    <meta name="description" content="Consultá el ranking de sobrevivientes, roles, clanes y total de eliminaciones de zombies en Cicatriz Roja.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Cicatriz Roja — Estado y Ranking">
+    <meta property="og:description" content="Tabla de sobrevivientes y eliminaciones de zombies en Cicatriz Roja.">
+    <meta property="og:image" content="roja.png">
+    <!-- Fuente moderna estilo Gaming -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+    <!-- Vinculo al archivo de estilos externos -->
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .content-section {
+            padding: 120px 20px 60px 20px;
+            max-width: 1100px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .ranking-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            text-align: left;
+        }
+
+        .ranking-table th, .ranking-table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid rgba(255, 71, 71, 0.2);
+            vertical-align: middle;
+        }
+
+        .ranking-table th {
+            background-color: rgba(255, 71, 71, 0.15);
+            color: #ff4747;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+        }
+
+        .ranking-table tr:hover {
+            background-color: rgba(255, 71, 71, 0.05);
+        }
+
+        .kills-value {
+            font-weight: 900;
+            color: #ff6b6b;
+            font-size: 1rem;
+        }
+
+        .total-kills-box {
+            margin-top: 18px;
+            padding: 12px 16px;
+            border-radius: 8px;
+            background: rgba(255, 71, 71, 0.1);
+            border: 1px solid rgba(255, 71, 71, 0.3);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .btn-discord {
+            transition: all 0.3s ease !important;
+        }
+
+        .btn-discord:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 0 20px rgba(88, 101, 242, 0.6) !important;
+        }
+    </style>
+</head>
+<body>
+    <canvas id="bg-canvas"></canvas>
+    <div class="ambient-overlay"></div>
+
+    <header>
+        <a href="index.html" class="logo-container">
+            <img src="image.png" alt="Logo Cicatriz Roja" class="logo-img">
+            <div class="logo">Cicatriz Roja</div>
+        </a>
+        <nav>
+            <ul>
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="Reglas.html">Reglas y Metas</a></li>
+                <li><a href="descargas.html">Descargas</a></li>
+                <li><a href="estadisticas.html">Estado y Ranking</a></li>
+                <li><a href="https://discord.gg/KRCZfFrRG" target="_blank" rel="noopener noreferrer" class="btn-discord">Discord</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="content-section">
+        <h2 class="section-title">Estado & Ranking</h2>
+
+        <div class="card">
+            <h3 class="highlight-subtitle" style="font-size: 1.5rem; margin-bottom: 12px;">🏆 Ranking de Sobrevivientes</h3>
+            <p style="margin-bottom: 20px;">Jugadores registrados, su rol elegido, su clan (o "Sin clan") y sus eliminaciones de zombies en el servidor.</p>
+
+            <div style="overflow-x: auto;">
+                <table class="ranking-table">
+                    <thead>
+                        <tr>
+                            <th>Jugador</th>
+                            <th>Rol / Clase</th>
+                            <th>Clan</th>
+                            <th>Kills</th>
+                        </tr>
+                    </thead>
+                    <tbody id="rankingBody">
+                        <!-- Se llena automáticamente desde ranking.json -->
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="total-kills-box">
+                <span style="color: #ffd6d6; font-weight: 700;">🧟 Total de kills de zombies en el servidor:</span>
+                <span id="totalZombieKills" style="color: #ff6b6b; font-size: 1.2rem; font-weight: 900;">0</span>
+            </div>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2026 Cicatriz Roja.</p>
+        <p>Servidor hardcore de supervivencia zombie.</p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        window.addEventListener('DOMContentLoaded', async () => {
+            const temaGuardado = localStorage.getItem('survive_client_theme') || 'dawn';
+            if (temaGuardado === 'mcpvp') {
+                document.body.classList.add('theme-mcpvp');
+            } else {
+                document.body.classList.remove('theme-mcpvp');
+            }
+            await renderizarRankingSobrevivientes();
+        });
+
+        async function obtenerListaJugadores() {
+            try {
+                const res = await fetch(`ranking.json?t=${Date.now()}`, { cache: 'no-store' });
+                if (!res.ok) return [];
+
+                const data = await res.json();
+                const lista = Array.isArray(data)
+                    ? data
+                    : (data && Array.isArray(data.jugadores) ? data.jugadores : []);
+
+                return lista
+                    .map(j => ({
+                        nick: String(j.nick || 'Desconocido'),
+                        rol: String(j.rol || 'Superviviente'),
+                        clan: String(j.clan || '').trim(),
+                        kills: Number(j.kills || 0)
+                    }))
+                    .sort((a, b) => b.kills - a.kills);
+            } catch (e) {
+                return [];
+            }
+        }
+
+        async function renderizarRankingSobrevivientes() {
+            const tbody = document.getElementById('rankingBody');
+            const totalKillsEl = document.getElementById('totalZombieKills');
+            if (!tbody) return;
+
+            const jugadores = await obtenerListaJugadores();
+
+            const totalKills = jugadores.reduce((acc, j) => acc + Number(j.kills || 0), 0);
+            if (totalKillsEl) {
+                totalKillsEl.innerText = totalKills;
+            }
+
+            if (jugadores.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="4" style="text-align: center; color: #aaa; padding: 20px;">
+                            Sin datos todavía.
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            tbody.innerHTML = jugadores.map(jugador => {
+                const nombreClan = jugador.clan !== '' ? jugador.clan : 'Sin clan';
+                const clanBadgeStyle = nombreClan === 'Sin clan'
+                    ? "color: #aaa; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.15);"
+                    : "color: #ff6b6b; background: rgba(255,71,71,0.15); border: 1px solid rgba(255,71,71,0.4); font-weight: bold;";
+
+                return `
+                    <tr>
+                        <td style="font-weight: 700; color: #fff;">${escaparHTML(jugador.nick)}</td>
+                        <td>${escaparHTML(jugador.rol)}</td>
+                        <td>
+                            <span style="padding: 4px 10px; border-radius: 6px; font-size: 0.85rem; ${clanBadgeStyle}">
+                                ${escaparHTML(nombreClan)}
+                            </span>
+                        </td>
+                        <td><span class="kills-value">${Number(jugador.kills || 0)}</span></td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function escaparHTML(texto) {
+            return String(texto || '')
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+    </script>
+</body>
+</html>
