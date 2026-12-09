@@ -1,0 +1,72 @@
+name: Actualizar ranking.json
+
+on:
+  repository_dispatch:
+    types: [nuevo-sobreviviente]
+
+permissions:
+  contents: write
+
+jobs:
+  update-ranking:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Agregar sobreviviente a ranking.json
+        env:
+          NICK: ${{ github.event.client_payload.nick }}
+          ROL: ${{ github.event.client_payload.rol }}
+          CLAN: ${{ github.event.client_payload.clan }}
+        run: |
+          node -e '
+            const fs = require("fs");
+            const path = "ranking.json";
+            const nick = (process.env.NICK || "").trim();
+            const rol = (process.env.ROL || "Superviviente").trim();
+            const clan = (process.env.CLAN || "").trim();
+
+            if (!nick) {
+              console.log("Sin nick, no se modifica ranking.json");
+              process.exit(0);
+            }
+
+            let data = [];
+            if (fs.existsSync(path)) {
+              const raw = fs.readFileSync(path, "utf8").trim();
+              if (raw) {
+                const parsed = JSON.parse(raw);
+                data = Array.isArray(parsed) ? parsed : (parsed.jugadores || []);
+              }
+            }
+
+            const existe = data.some(
+              j => String(j.nick || "").toLowerCase() === nick.toLowerCase()
+            );
+
+            if (!existe) {
+              data.push({
+                nick,
+                rol,
+                clan,
+                kills: 0
+              });
+              fs.writeFileSync(path, JSON.stringify(data, null, 2) + "\n", "utf8");
+              console.log("Agregado:", nick);
+            } else {
+              console.log("Ya existía en ranking.json:", nick);
+            }
+          '
+
+      - name: Commit y push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if ! git diff --quiet ranking.json; then
+            git add ranking.json
+            git commit -m "chore(ranking): agregar sobreviviente desde inscripcion"
+            git push
+          else
+            echo "Sin cambios en ranking.json"
+          fi
