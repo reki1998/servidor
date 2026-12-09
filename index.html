@@ -652,6 +652,17 @@
                 }
             }
 
+            const RANKING_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbzCB-98rg9LBDVQF-qE_Lm_UHFGlsEhp9C7kmxjaYfMppRVMjD2AIV08_2zG0-KAhsZ/exec';
+
+            if (RANKING_WEBHOOK_URL) {
+                fetch(RANKING_WEBHOOK_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify({ nick, rol, clan: '' })
+                }).catch(() => {});
+            }
+
             const datosInscripcion = { nick, rol, discord, kills: 0 };
             localStorage.setItem('survive_postulacion_enviada', JSON.stringify(datosInscripcion));
             localStorage.setItem('survive_nick_registrado', nick);
