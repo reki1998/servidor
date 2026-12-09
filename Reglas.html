@@ -536,6 +536,21 @@
                 }
             }
 
+            const RANKING_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbzCB-98rg9LBDVQF-qE_Lm_UHFGlsEhp9C7kmxjaYfMppRVMjD2AIV08_2zG0-KAhsZ/exec';
+
+            if (RANKING_WEBHOOK_URL) {
+                fetch(RANKING_WEBHOOK_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify({
+                        tipo: 'registro_clan',
+                        clan: clanName,
+                        integrantes: listaIntegrantes
+                    })
+                }).catch(() => {});
+            }
+
             if (statusMsg) {
                 if (enviadoOk) {
                     statusMsg.style.color = '#4eff4e';
