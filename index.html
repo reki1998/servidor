@@ -215,34 +215,6 @@
             border-color: #ff4747;
         }
 
-        .qr-card {
-            background: #ffffff;
-            padding: 10px;
-            border-radius: 10px;
-            text-align: center;
-            box-shadow: 0 0 18px rgba(0, 0, 0, 0.45);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .qr-card img {
-            width: 124px;
-            height: 124px;
-            display: block;
-            object-fit: cover;
-            border-radius: 4px;
-        }
-
-        .qr-caption {
-            font-size: 0.7rem;
-            font-weight: 900;
-            color: #111111;
-            letter-spacing: 0.5px;
-            text-transform: uppercase;
-        }
-
         .btn-discord {
             transition: all 0.3s ease !important;
         }
@@ -352,18 +324,14 @@
                 </div>
             </div>
 
-            <!-- CAJA DE ENTRADA Y QR DE MERCADO PAGO -->
+            <!-- CAJA DE ENTRADA POR MERCADO PAGO -->
             <div class="entry-pass-box" aria-label="Entrada al servidor y pago por Mercado Pago">
                 <div class="entry-pass-info">
                     <span class="entry-price-badge">🎟️ Pase de Entrada</span>
                     <p class="entry-price-text">La entrada al servidor costará <span class="entry-price-highlight">5 mil pesos</span>.</p>
-                    <p class="entry-alias-text">Escaneá el QR o transferí directo a Mercado Pago al alias: <span class="entry-alias-code">agus.schappi</span></p>
+                    <p class="entry-alias-text">Transferí directo a Mercado Pago al alias: <span class="entry-alias-code">agus.schappi</span></p>
                     <p class="entry-receipt-note">📩 Mandá el comprobante por Discord para confirmar tu ingreso.</p>
                     <button type="button" class="btn-copy-alias" id="btnCopiarAlias" onclick="copiarAliasMP()">📋 Copiar alias: agus.schappi</button>
-                </div>
-                <div class="qr-card">
-                    <img id="mpQrImg" src="qr.jpeg" alt="QR Mercado Pago - Alias agus.schappi">
-                    <span class="qr-caption">Alias: agus.schappi</span>
                 </div>
             </div>
 
@@ -521,17 +489,6 @@
                 }, 2200);
             }
         }
-
-        (function asegurarQR() {
-            const qrImg = document.getElementById('mpQrImg');
-            if (!qrImg) return;
-            qrImg.addEventListener('error', function onQrError() {
-                if (!qrImg.dataset.fallbackUsed) {
-                    qrImg.dataset.fallbackUsed = '1';
-                    qrImg.src = 'qr.jpg';
-                }
-            });
-        })();
 
         // Fecha de apertura: 16/12/2026 a las 18:00 (hora de Argentina -03:00)
         const countDownDate = new Date("2026-12-16T18:00:00-03:00").getTime();
