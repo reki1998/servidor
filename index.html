@@ -441,7 +441,7 @@
                 <button type="submit" id="btnSubmitPost" class="btn btn-primary" style="margin-top: 10px; width: 100%;">Confirmar Postulación</button>
             </form>
 
-            <div id="postResponse" style="text-align: center; margin-top: 15px; color: #4eff4e; font-weight: bold; display: none;"></div>
+            <div id="postResponse" style="text-align: center; margin-top: 15px; color: #4eff4e; font-weight: bold; display: none; word-break: break-word;"></div>
 
             <!-- CREDENCIAL INTERACTIVA DE SUPERVIVIENTE -->
             <div id="survivorIdCard" style="display: none; margin-top: 25px; background: rgba(15, 15, 20, 0.95); border: 2px solid #ff4747; border-radius: 12px; padding: 25px; box-shadow: 0 0 30px rgba(255, 71, 71, 0.4); text-align: left; position: relative; overflow: hidden;">
@@ -653,14 +653,28 @@
             }
 
             const RANKING_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbxQv9Yr2kWeDw3rEsEuGzXauLWhG4aW4IZXuZ8A5inyfqmMMaEPMQyKCJwwkPzEfIA/exec';
+            let debugRankingMsg = '';
 
             if (RANKING_WEBHOOK_URL) {
-                fetch(RANKING_WEBHOOK_URL, {
-                    method: 'POST',
-                    mode: 'no-cors',
-                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                    body: JSON.stringify({ nick, rol, clan: '' })
-                }).catch(() => {});
+                try {
+                    const resRanking = await fetch(RANKING_WEBHOOK_URL, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                        body: JSON.stringify({ nick, rol, clan: '' })
+                    });
+                    const textoRanking = await resRanking.text();
+                    console.log('Respuesta ranking:', resRanking.status, textoRanking);
+                    debugRankingMsg = textoRanking;
+                    try {
+                        const jsonRanking = JSON.parse(textoRanking);
+                        if (jsonRanking && jsonRanking.ok) {
+                            enviadoOk = true;
+                        }
+                    } catch (e) {}
+                } catch (errRanking) {
+                    console.error('Error fetch ranking:', errRanking);
+                    debugRankingMsg = String(errRanking);
+                }
             }
 
             const datosInscripcion = { nick, rol, discord, kills: 0 };
@@ -677,8 +691,8 @@
                     responseDiv.style.color = '#4eff4e';
                     responseDiv.innerHTML = '✅ ¡Inscripción enviada! Ya quedó registrada y se generó tu credencial.';
                 } else {
-                    responseDiv.style.color = '#ff9999';
-                    responseDiv.innerHTML = '⚠️ No pudimos enviar tu inscripción automáticamente. Escribile por Discord al admin con tu nick, rol y comprobante.';
+                    responseDiv.style.color = '#ffd666';
+                    responseDiv.innerText = 'Debug ranking: ' + (debugRankingMsg || 'Sin respuesta del servidor');
                 }
             }
 
