@@ -304,7 +304,7 @@
                 <li><a href="Reglas.html">Reglas y Metas</a></li>
                 <li><a href="descargas.html">Descargas</a></li>
                 <li><a href="estadisticas.html">Estado y Ranking</a></li>
-                <li><a href="https://discord.gg/phx9CWcKx" target="_blank" rel="noopener noreferrer" class="btn-discord">Discord</a></li>
+                <li><a href="https://discord.gg/KRCZfFrRG" target="_blank" rel="noopener noreferrer" class="btn-discord">Discord</a></li>
             </ul>
         </nav>
     </header>
@@ -461,7 +461,7 @@
                 <div class="download-card">
                     <h4 style="color: #ff4747; margin-bottom: 10px;">💬 Discord Oficial</h4>
                     <p style="font-size: 0.85rem; margin-bottom: 15px;">Unite al canal de voz y avisos para coordinar partidas y recibir el acceso cuando esté listo.</p>
-                    <a href="https://discord.gg/phx9CWcKx" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-discord" style="font-size: 0.85rem; padding: 8px 15px; background: #5865F2; border-color: #5865F2;">Unirse al Discord</a>
+                    <a href="https://discord.gg/KRCZfFrRG" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-discord" style="font-size: 0.85rem; padding: 8px 15px; background: #5865F2; border-color: #5865F2;">Unirse al Discord</a>
                 </div>
             </div>
         </div>
@@ -544,6 +544,16 @@
             textoRol.innerText = descripcionesRoles[rolSeleccionado] || "";
         }
 
+        function obtenerPostulacionGuardada() {
+            const raw = localStorage.getItem('survive_postulacion_enviada');
+            if (!raw) return null;
+            try {
+                const parsed = JSON.parse(raw);
+                if (parsed && parsed.nick) return parsed;
+            } catch (e) {}
+            return null;
+        }
+
         window.addEventListener('DOMContentLoaded', () => {
             const temaGuardado = localStorage.getItem('survive_client_theme') || 'dawn';
             if (temaGuardado === 'mcpvp') {
@@ -554,14 +564,17 @@
 
             mostrarDescripcionRol();
 
-            const ultimaPostulacion = localStorage.getItem('survive_postulacion_enviada');
-            if (ultimaPostulacion) {
-                try {
-                    const datos = JSON.parse(ultimaPostulacion);
-                    if (datos && datos.nick && typeof mostrarCredencialID === 'function') {
-                        mostrarCredencialID(datos.nick, datos.rol);
-                    }
-                } catch (e) {}
+            const datosGuardados = obtenerPostulacionGuardada();
+            if (datosGuardados) {
+                const responseDiv = document.getElementById('postResponse');
+                if (responseDiv) {
+                    responseDiv.style.display = 'block';
+                    responseDiv.style.color = '#ff8585';
+                    responseDiv.innerText = `⚠️ Ya registraste una inscripción desde este navegador (${datosGuardados.nick} — ${datosGuardados.rol}).`;
+                }
+                if (typeof mostrarCredencialID === 'function') {
+                    mostrarCredencialID(datosGuardados.nick, datosGuardados.rol);
+                }
             }
         });
 
@@ -573,6 +586,19 @@
             const discordInput = document.getElementById('postDiscord');
             const submitBtn = document.getElementById('btnSubmitPost');
             const responseDiv = document.getElementById('postResponse');
+
+            const yaRegistrado = obtenerPostulacionGuardada();
+            if (yaRegistrado) {
+                if (responseDiv) {
+                    responseDiv.style.display = 'block';
+                    responseDiv.style.color = '#ff8585';
+                    responseDiv.innerText = `⚠️ Ya enviaste una postulación desde este navegador (${yaRegistrado.nick} — ${yaRegistrado.rol}). Solo se permite una inscripción por navegador.`;
+                }
+                if (typeof mostrarCredencialID === 'function') {
+                    mostrarCredencialID(yaRegistrado.nick, yaRegistrado.rol);
+                }
+                return;
+            }
 
             const nick = nickInput ? nickInput.value.trim() : '';
             const rol = rolSelect ? rolSelect.value : 'Superviviente';
