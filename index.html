@@ -649,21 +649,16 @@
             }
 
             const RANKING_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbxQv9Yr2kWeDw3rEsEuGzXauLWhG4aW4IZXuZ8A5inyfqmMMaEPMQyKCJwwkPzEfIA/exec';
-            let debugRankingMsg = '';
 
             if (RANKING_WEBHOOK_URL) {
                 try {
-                    const resRanking = await fetch(RANKING_WEBHOOK_URL, {
+                    await fetch(RANKING_WEBHOOK_URL, {
                         method: 'POST',
                         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
                         body: JSON.stringify({ nick, rol, clan: '' })
                     });
-                    const textoRanking = await resRanking.text();
-                    console.log('Respuesta ranking:', resRanking.status, textoRanking);
-                    debugRankingMsg = textoRanking;
                 } catch (errRanking) {
                     console.error('Error fetch ranking:', errRanking);
-                    debugRankingMsg = String(errRanking);
                 }
             }
 
@@ -677,8 +672,8 @@
 
             if (responseDiv) {
                 responseDiv.style.display = 'block';
-                responseDiv.style.color = '#ffd666';
-                responseDiv.innerText = 'Respuesta GAS: ' + (debugRankingMsg || 'Sin respuesta del servidor');
+                responseDiv.style.color = '#4eff4e';
+                responseDiv.innerText = `✅ ¡Inscripción enviada! Sobreviviente "${nick}" registrado con el rol ${rol}.`;
             }
 
             if (submitBtn) {
