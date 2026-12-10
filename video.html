@@ -43,11 +43,10 @@
             border: 1px solid rgba(255, 71, 71, 0.25);
         }
 
-        .video-wrapper video,
-        .video-wrapper iframe {
+        .video-wrapper video {
             width: 100%;
             height: 100%;
-            border: none;
+            object-fit: cover;
             display: block;
         }
 
@@ -329,11 +328,11 @@
         <div class="trailer-box">
             <div class="video-wrapper" id="trailerContainer">
                 <video id="trailerVideo" controls preload="metadata" poster="roja.png">
-                    <source src="trailer.mp4" type="video/mp4">
+                    <source src="video_1.mp4" type="video/mp4">
                     Tu navegador no soporta la reproducción de video HTML5.
                 </video>
             </div>
-            <p class="trailer-note">Si tenés el video en YouTube o con otro nombre de archivo (ej. <code>trailer.mp4</code>), podés colocarlo acá o reemplazar el <code>&lt;source&gt;</code> / <code>&lt;iframe&gt;</code>.</p>
+            <p class="trailer-note">Asegurate de tener <code>video_1.mp4</code> subido en la raíz del repositorio junto a <code>video.html</code>.</p>
         </div>
 
         <!-- 2. PIZARRA POLICIAL CON HILOS ROJOS -->
@@ -536,7 +535,6 @@
             svg.setAttribute('viewBox', `0 0 ${boardRect.width} ${boardRect.height}`);
             svg.innerHTML = '';
 
-            // Conecta chinchetas consecutivas y algunos cruces para efecto de red policial
             for (let i = 0; i < pins.length - 1; i++) {
                 agregarHilo(pins[i], pins[i + 1], boardRect, svg, 16);
                 if (i + 2 < pins.length && i % 2 === 0) {
