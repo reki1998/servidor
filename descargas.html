@@ -4,54 +4,46 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cicatriz Roja — Descargas</title>
-    <meta name="description" content="Descargá el pack de mods y archivos necesarios para entrar a Cicatriz Roja.">
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="Cicatriz Roja — Descargas">
-    <meta property="og:description" content="Archivos y modpack para jugar en Cicatriz Roja.">
-    <meta property="og:image" content="roja.png">
-    <!-- Fuente moderna estilo Gaming -->
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
-    <!-- Vinculo al archivo de estilos externos -->
     <link rel="stylesheet" href="style.css">
     <style>
-        .content-section {
-            padding: 120px 20px 60px 20px;
-            max-width: 1100px;
-            margin: 0 auto;
-            width: 100%;
-        }
-
         .download-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 20px;
+            gap: 24px;
             margin-top: 20px;
         }
 
         .download-card {
-            background: rgba(20, 20, 25, 0.8);
-            border: 1px solid rgba(255, 71, 71, 0.2);
+            background: rgba(20, 20, 25, 0.85);
+            border: 1px solid rgba(255, 71, 71, 0.25);
             padding: 24px;
-            border-radius: 8px;
+            border-radius: 10px;
             text-align: center;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            transition: transform 0.3s ease, border-color 0.3s ease;
+            gap: 16px;
+            transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
         }
 
         .download-card:hover {
             transform: translateY(-4px);
             border-color: #ff4747;
+            box-shadow: 0 0 20px rgba(255, 71, 71, 0.2);
         }
 
-        .btn-discord {
-            transition: all 0.3s ease !important;
+        .download-card h3 {
+            margin: 0;
+            color: #ffffff;
+            font-size: 1.25rem;
         }
 
-        .btn-discord:hover {
-            transform: translateY(-3px) scale(1.02);
-            box-shadow: 0 0 20px rgba(88, 101, 242, 0.6) !important;
+        .download-card p {
+            margin: 0;
+            color: #cccccc;
+            font-size: 0.92rem;
+            line-height: 1.5;
         }
     </style>
 </head>
@@ -75,42 +67,31 @@
         </nav>
     </header>
 
-    <main class="content-section">
-        <h2 class="section-title">Zona de Descargas</h2>
+    <section class="hero" style="min-height: auto; padding-bottom: 30px;">
+        <h1>Descargas</h1>
+        <div class="status-badge">📦 Pack de Mods — Cicatriz Roja</div>
+    </section>
 
-        <div class="card">
-            <h3 class="highlight-subtitle" style="font-size: 1.5rem; margin-bottom: 12px;">📦 Archivos Necesarios</h3>
-            <p style="margin-bottom: 20px;">Acá tenés el pack de mods preparado y las utilidades para unirte al servidor sin inconvenientes.</p>
-
+    <section class="features" style="padding-top: 0;">
+        <div class="section-title">Opciones de Descarga</div>
+        <div class="card" style="max-width: 1000px; margin: 0 auto;">
             <div class="download-grid">
                 <div class="download-card">
                     <div>
-                        <h4 style="color: #ff4747; margin-bottom: 10px; font-size: 1.2rem;">👑 Premium (CurseForge)</h4>
-                        <p style="font-size: 0.9rem; margin-bottom: 20px; color: #aaa;">Para jugadores con Minecraft comprado. Descargá el modpack completo desde CurseForge con mods, texturas y configuración lista.</p>
+                        <h3>👑 Premium (CurseForge)</h3>
+                        <p style="margin-top: 10px;">Para jugadores con Minecraft comprado. Descargá el modpack completo desde CurseForge con mods, texturas y configuración lista.</p>
                     </div>
-                    <!-- Reemplazá el href por tu enlace real de CurseForge -->
-                    <a href="https://www.curseforge.com/minecraft/modpacks" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Descargar Premium</a>
-                </div>
-
-                <div class="download-card">
-                    <div>
-                        <h4 style="color: #ff4747; margin-bottom: 10px; font-size: 1.2rem;">📦 No Premium (MediaFire)</h4>
-                        <p style="font-size: 0.9rem; margin-bottom: 20px; color: #aaa;">Para cuentas no premium. Descargá el paquete completo desde MediaFire para instalarlo en tu launcher y entrar sin problemas.</p>
-                    </div>
-                    <!-- Reemplazá el href por tu enlace real de MediaFire -->
-                    <a href="https://www.mediafire.com/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Descargar No Premium</a>
+                    <a href="https://www.curseforge.com/minecraft/share/NOIbXFGp" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width: 100%;">Descargar Premium</a>
                 </div>
             </div>
         </div>
-    </main>
+    </section>
 
-    <!-- FOOTER -->
     <footer>
         <p>&copy; 2026 Cicatriz Roja.</p>
         <p>Servidor hardcore de supervivencia zombie.</p>
     </footer>
 
-    <script src="script.js"></script>
     <script>
         window.addEventListener('DOMContentLoaded', () => {
             const temaGuardado = localStorage.getItem('survive_client_theme') || 'dawn';
@@ -121,5 +102,6 @@
             }
         });
     </script>
+    <script src="script.js"></script>
 </body>
 </html>
