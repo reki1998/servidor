@@ -1,8 +1,14 @@
 [
-    {
+  {
     "nick": "Pebete",
     "rol": "Explorador",
     "clan": "",
-    "kills": 0 
-    }
+    "kills": 0
+  },
+  {
+    "nick": "Vqztx",
+    "rol": "Superviviente",
+    "clan": "",
+    "kills": 0
+  }
 ]
