@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cicatriz Roja — Estado y Ranking</title>
-    <meta name="description" content="Consultá el ranking de sobrevivientes, roles, clanes y total de eliminaciones de zombies en Cicatriz Roja.">
+    <meta name="description" content="Consultá el ranking de sobrevivientes, roles y total de eliminaciones de zombies en Cicatriz Roja.">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Cicatriz Roja — Estado y Ranking">
     <meta property="og:description" content="Tabla de sobrevivientes y eliminaciones de zombies en Cicatriz Roja.">
@@ -100,7 +100,7 @@
 
         <div class="card">
             <h3 class="highlight-subtitle" style="font-size: 1.5rem; margin-bottom: 12px;">🏆 Ranking de Sobrevivientes</h3>
-            <p style="margin-bottom: 20px;">Jugadores registrados, su rol elegido, su clan (o "Sin clan") y sus eliminaciones de zombies en el servidor.</p>
+            <p style="margin-bottom: 20px;">Jugadores registrados, su rol elegido y sus eliminaciones de zombies en el servidor.</p>
 
             <div style="overflow-x: auto;">
                 <table class="ranking-table">
@@ -108,7 +108,6 @@
                         <tr>
                             <th>Jugador</th>
                             <th>Rol / Clase</th>
-                            <th>Clan</th>
                             <th>Kills</th>
                         </tr>
                     </thead>
@@ -157,7 +156,6 @@
                     .map(j => ({
                         nick: String(j.nick || 'Desconocido'),
                         rol: String(j.rol || 'Superviviente'),
-                        clan: String(j.clan || '').trim(),
                         kills: Number(j.kills || 0)
                     }))
                     .sort((a, b) => b.kills - a.kills);
@@ -181,7 +179,7 @@
             if (jugadores.length === 0) {
                 tbody.innerHTML = `
                     <tr>
-                        <td colspan="4" style="text-align: center; color: #aaa; padding: 20px;">
+                        <td colspan="3" style="text-align: center; color: #aaa; padding: 20px;">
                             Sin datos todavía.
                         </td>
                     </tr>
@@ -189,25 +187,13 @@
                 return;
             }
 
-            tbody.innerHTML = jugadores.map(jugador => {
-                const nombreClan = jugador.clan !== '' ? jugador.clan : 'Sin clan';
-                const clanBadgeStyle = nombreClan === 'Sin clan'
-                    ? "color: #aaa; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.15);"
-                    : "color: #ff6b6b; background: rgba(255,71,71,0.15); border: 1px solid rgba(255,71,71,0.4); font-weight: bold;";
-
-                return `
-                    <tr>
-                        <td style="font-weight: 700; color: #fff;">${escaparHTML(jugador.nick)}</td>
-                        <td>${escaparHTML(jugador.rol)}</td>
-                        <td>
-                            <span style="padding: 4px 10px; border-radius: 6px; font-size: 0.85rem; ${clanBadgeStyle}">
-                                ${escaparHTML(nombreClan)}
-                            </span>
-                        </td>
-                        <td><span class="kills-value">${Number(jugador.kills || 0)}</span></td>
-                    </tr>
-                `;
-            }).join('');
+            tbody.innerHTML = jugadores.map(jugador => `
+                <tr>
+                    <td style="font-weight: 700; color: #fff;">${escaparHTML(jugador.nick)}</td>
+                    <td>${escaparHTML(jugador.rol)}</td>
+                    <td><span class="kills-value">${Number(jugador.kills || 0)}</span></td>
+                </tr>
+            `).join('');
         }
 
         function escaparHTML(texto) {
