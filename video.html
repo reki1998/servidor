@@ -3,11 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cicatriz Roja — Evidencias y Galería</title>
-    <meta name="description" content="Tablero de evidencias y fotos del apocalipsis zombie en Cicatriz Roja.">
+    <title>Cicatriz Roja — Tráiler y Evidencias</title>
+    <meta name="description" content="Tráiler oficial y tablero de evidencias con hilos rojos del servidor hardcore Cicatriz Roja.">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Cicatriz Roja — Galería y Evidencias">
-    <meta property="og:description" content="Registros visuales y capturas de Cicatriz Roja.">
+    <meta property="og:title" content="Cicatriz Roja — Tráiler y Galería">
+    <meta property="og:description" content="Tráiler y registros visuales de Cicatriz Roja.">
     <meta property="og:image" content="roja.png">
     <!-- Fuente moderna estilo Gaming -->
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
@@ -16,9 +16,45 @@
     <style>
         .content-section {
             padding: 120px 20px 70px 20px;
-            max-width: 1150px;
+            max-width: 1200px;
             margin: 0 auto;
             width: 100%;
+        }
+
+        /* SECCIÓN TRÁILER */
+        .trailer-box {
+            max-width: 920px;
+            margin: 0 auto 55px auto;
+            background: rgba(18, 18, 24, 0.9);
+            border: 1px solid rgba(255, 71, 71, 0.35);
+            border-radius: 12px;
+            padding: 22px;
+            box-shadow: 0 14px 35px rgba(0, 0, 0, 0.55);
+            text-align: center;
+        }
+
+        .video-wrapper {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            background: #08080c;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 71, 71, 0.25);
+        }
+
+        .video-wrapper video,
+        .video-wrapper iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            display: block;
+        }
+
+        .trailer-note {
+            margin-top: 12px;
+            font-size: 0.85rem;
+            color: #bdbdbd;
         }
 
         /* PIZARRA POLICIAL */
@@ -38,7 +74,7 @@
             border: 10px solid #3a231c;
             outline: 2px solid rgba(255, 71, 71, 0.35);
             border-radius: 14px;
-            padding: 46px 32px;
+            padding: 42px 28px;
             box-shadow:
                 inset 0 0 60px rgba(0, 0, 0, 0.75),
                 0 18px 40px rgba(0, 0, 0, 0.65);
@@ -73,7 +109,7 @@
 
         .red-thread-line {
             stroke: #ff2e2e;
-            stroke-width: 2.6;
+            stroke-width: 2.2;
             fill: none;
             filter: drop-shadow(0 0 5px rgba(255, 46, 46, 0.75));
             stroke-linecap: round;
@@ -81,7 +117,7 @@
 
         .red-thread-shadow {
             stroke: rgba(90, 0, 0, 0.75);
-            stroke-width: 4.5;
+            stroke-width: 4;
             fill: none;
             transform: translate(0px, 3px);
         }
@@ -91,8 +127,8 @@
             position: relative;
             z-index: 3;
             display: grid;
-            grid-template-columns: repeat(3, minmax(240px, 1fr));
-            gap: 34px;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 28px;
             align-items: start;
         }
 
@@ -101,24 +137,20 @@
             background: #efe6d5;
             color: #1b1614;
             border-radius: 6px;
-            padding: 22px 14px 14px 14px;
+            padding: 22px 12px 12px 12px;
             box-shadow:
                 0 12px 24px rgba(0, 0, 0, 0.65),
                 inset 0 0 18px rgba(120, 85, 50, 0.18);
             border: 1px solid rgba(60, 35, 20, 0.35);
-            transition: transform 0.28s ease, box-shadow 0.28s ease;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
         }
 
-        .evidence-card:nth-child(1) {
-            transform: rotate(-1.6deg);
+        .evidence-card:nth-child(odd) {
+            transform: rotate(-1.3deg);
         }
 
-        .evidence-card:nth-child(2) {
-            transform: rotate(1.4deg) translateY(14px);
-        }
-
-        .evidence-card:nth-child(3) {
-            transform: rotate(-1.2deg) translateY(4px);
+        .evidence-card:nth-child(even) {
+            transform: rotate(1.3deg) translateY(8px);
         }
 
         .evidence-card:hover {
@@ -133,8 +165,8 @@
             top: 7px;
             left: 50%;
             transform: translateX(-50%);
-            width: 15px;
-            height: 15px;
+            width: 14px;
+            height: 14px;
             border-radius: 50%;
             background: radial-gradient(circle at 35% 30%, #ff8a8a, #d91b1b 65%, #6e0606 100%);
             box-shadow:
@@ -167,32 +199,32 @@
         }
 
         .evidence-meta {
-            margin-top: 10px;
+            margin-top: 9px;
             display: flex;
             flex-direction: column;
-            gap: 4px;
+            gap: 3px;
         }
 
         .evidence-code {
-            font-size: 0.7rem;
+            font-size: 0.68rem;
             font-weight: 900;
-            letter-spacing: 1.2px;
+            letter-spacing: 1.1px;
             color: #991b1b;
             text-transform: uppercase;
         }
 
         .evidence-title {
-            font-size: 0.95rem;
+            font-size: 0.92rem;
             font-weight: 900;
             color: #181210;
             margin: 0;
         }
 
         .evidence-desc {
-            font-size: 0.8rem;
+            font-size: 0.78rem;
             color: #443731;
             margin: 0;
-            line-height: 1.35;
+            line-height: 1.32;
         }
 
         /* LIGHTBOX PARA VER FOTO GRANDE */
@@ -214,7 +246,7 @@
 
         .lightbox-content {
             position: relative;
-            max-width: 920px;
+            max-width: 960px;
             width: 100%;
             background: #16161c;
             border: 2px solid #ff4747;
@@ -226,7 +258,7 @@
 
         .lightbox-content img {
             max-width: 100%;
-            max-height: 75vh;
+            max-height: 76vh;
             object-fit: contain;
             border-radius: 6px;
             display: block;
@@ -263,14 +295,9 @@
             box-shadow: 0 0 20px rgba(88, 101, 242, 0.6) !important;
         }
 
-        @media (max-width: 900px) {
-            .evidence-grid {
-                grid-template-columns: 1fr;
-                gap: 28px;
-            }
-            .evidence-card:nth-child(1),
-            .evidence-card:nth-child(2),
-            .evidence-card:nth-child(3) {
+        @media (max-width: 768px) {
+            .evidence-card:nth-child(odd),
+            .evidence-card:nth-child(even) {
                 transform: rotate(0deg);
             }
         }
@@ -297,51 +324,180 @@
     </header>
 
     <main class="content-section">
-        <h2 class="section-title">Tablero de Evidencias</h2>
+        <!-- 1. TRÁILER -->
+        <h2 class="section-title">Tráiler Oficial</h2>
+        <div class="trailer-box">
+            <div class="video-wrapper" id="trailerContainer">
+                <video id="trailerVideo" controls preload="metadata" poster="roja.png">
+                    <source src="trailer.mp4" type="video/mp4">
+                    Tu navegador no soporta la reproducción de video HTML5.
+                </video>
+            </div>
+            <p class="trailer-note">Si tenés el video en YouTube o con otro nombre de archivo (ej. <code>trailer.mp4</code>), podés colocarlo acá o reemplazar el <code>&lt;source&gt;</code> / <code>&lt;iframe&gt;</code>.</p>
+        </div>
 
+        <!-- 2. PIZARRA POLICIAL CON HILOS ROJOS -->
+        <h2 class="section-title">Tablero de Evidencias</h2>
         <div class="corkboard" id="corkboard">
             <div class="board-header-tag">📌 ARCHIVO CICATRIZ ROJA // CONEXIONES ACTIVAS</div>
 
             <!-- Hilos rojos dibujados dinámicamente entre chinchetas -->
             <svg class="red-threads-svg" id="redThreadsSvg" aria-hidden="true"></svg>
 
-            <div class="evidence-grid">
-                <!-- CAJA 1 -->
-                <article class="evidence-card" data-thread-node="1">
-                    <span class="pin-head" data-pin="1"></span>
-                    <div class="evidence-photo-frame" onclick="abrirLightbox('paisaje1.jpg', 'Evidencia #01 — Paisaje 1')">
-                        <img src="paisaje1.jpg" alt="Paisaje 1 de Cicatriz Roja">
+            <div class="evidence-grid" id="evidenceGrid">
+                <article class="evidence-card">
+                    <span class="pin-head"></span>
+                    <div class="evidence-photo-frame" onclick="abrirLightbox('paisaje1.jpg', 'Evidencia #01 — Paisaje 1 (paisaje1.jpg)')">
+                        <img src="paisaje1.jpg" alt="Paisaje 1">
                     </div>
                     <div class="evidence-meta">
                         <span class="evidence-code">EVIDENCIA #01</span>
                         <h3 class="evidence-title">Paisaje 1</h3>
-                        <p class="evidence-desc">Registro visual de zona exterior y entorno del mapa.</p>
+                        <p class="evidence-desc">Registro inicial del entorno y zona exterior.</p>
                     </div>
                 </article>
 
-                <!-- CAJA 2 -->
-                <article class="evidence-card" data-thread-node="2">
-                    <span class="pin-head" data-pin="2"></span>
-                    <div class="evidence-photo-frame" onclick="abrirLightbox('paisaje2.jpg', 'Evidencia #02 — Paisaje 2')">
-                        <img src="paisaje2.jpg" alt="Paisaje 2 de Cicatriz Roja">
+                <article class="evidence-card">
+                    <span class="pin-head"></span>
+                    <div class="evidence-photo-frame" onclick="abrirLightbox('paisaje2.jpg', 'Evidencia #02 — Paisaje 2 (paisaje2.jpg)')">
+                        <img src="paisaje2.jpg" alt="Paisaje 2">
                     </div>
                     <div class="evidence-meta">
                         <span class="evidence-code">EVIDENCIA #02</span>
                         <h3 class="evidence-title">Paisaje 2</h3>
-                        <p class="evidence-desc">Segundo punto de observación y terreno del servidor.</p>
+                        <p class="evidence-desc">Segundo punto de reconocimiento del mapa.</p>
                     </div>
                 </article>
 
-                <!-- CAJA 3 -->
-                <article class="evidence-card" data-thread-node="3">
-                    <span class="pin-head" data-pin="3"></span>
-                    <div class="evidence-photo-frame" onclick="abrirLightbox('zombies1-jpg.jpg', 'Evidencia #03 — Amenaza Zombie')">
-                        <img src="zombies1-jpg.jpg" alt="Zombies en Cicatriz Roja">
+                <article class="evidence-card">
+                    <span class="pin-head"></span>
+                    <div class="evidence-photo-frame" onclick="abrirLightbox('zombies1-jpg.jpg', 'Evidencia #03 — Zombies (zombies1-jpg.jpg)')">
+                        <img src="zombies1-jpg.jpg" alt="Zombies 1">
                     </div>
                     <div class="evidence-meta">
                         <span class="evidence-code">EVIDENCIA #03</span>
                         <h3 class="evidence-title">Amenaza Zombie</h3>
-                        <p class="evidence-desc">Avistamiento de horda y peligro en zona infectada.</p>
+                        <p class="evidence-desc">Avistamiento de infectados en el sector.</p>
+                    </div>
+                </article>
+
+                <article class="evidence-card">
+                    <span class="pin-head"></span>
+                    <div class="evidence-photo-frame" onclick="abrirLightbox('16.jpg', 'Evidencia #04 — Ruta y Vehículo (16.jpg)')">
+                        <img src="16.jpg" alt="Evidencia 16">
+                    </div>
+                    <div class="evidence-meta">
+                        <span class="evidence-code">EVIDENCIA #04</span>
+                        <h3 class="evidence-title">Carretera y Vehículo</h3>
+                        <p class="evidence-desc">Avance por ruta fortificada entre bruma.</p>
+                    </div>
+                </article>
+
+                <article class="evidence-card">
+                    <span class="pin-head"></span>
+                    <div class="evidence-photo-frame" onclick="abrirLightbox('1.jpg', 'Evidencia #05 — Noria Abandonada (1.jpg)')">
+                        <img src="1.jpg" alt="Evidencia 1">
+                    </div>
+                    <div class="evidence-meta">
+                        <span class="evidence-code">EVIDENCIA #05</span>
+                        <h3 class="evidence-title">Noria Abandonada I</h3>
+                        <p class="evidence-desc">Estructura en ruinas cubierta por vegetación.</p>
+                    </div>
+                </article>
+
+                <article class="evidence-card">
+                    <span class="pin-head"></span>
+                    <div class="evidence-photo-frame" onclick="abrirLightbox('2.jpg', 'Evidencia #06 — Perspectiva de Noria (2.jpg)')">
+                        <img src="2.jpg" alt="Evidencia 2">
+                    </div>
+                    <div class="evidence-meta">
+                        <span class="evidence-code">EVIDENCIA #06</span>
+                        <h3 class="evidence-title">Noria Abandonada II</h3>
+                        <p class="evidence-desc">Ángulo desde zona alta con lluvia y niebla.</p>
+                    </div>
+                </article>
+
+                <article class="evidence-card">
+                    <span class="pin-head"></span>
+                    <div class="evidence-photo-frame" onclick="abrirLightbox('3.jpg', 'Evidencia #07 — Bosque y Barranco (3.jpg)')">
+                        <img src="3.jpg" alt="Evidencia 3">
+                    </div>
+                    <div class="evidence-meta">
+                        <span class="evidence-code">EVIDENCIA #07</span>
+                        <h3 class="evidence-title">Bosque y Barranco</h3>
+                        <p class="evidence-desc">Arbolado denso junto a terreno elevado.</p>
+                    </div>
+                </article>
+
+                <article class="evidence-card">
+                    <span class="pin-head"></span>
+                    <div class="evidence-photo-frame" onclick="abrirLightbox('4.jpg', 'Evidencia #08 — Arboleda y Ladera (4.jpg)')">
+                        <img src="4.jpg" alt="Evidencia 4">
+                    </div>
+                    <div class="evidence-meta">
+                        <span class="evidence-code">EVIDENCIA #08</span>
+                        <h3 class="evidence-title">Ladera Arbolada</h3>
+                        <p class="evidence-desc">Registro del relieve boscoso en el sector.</p>
+                    </div>
+                </article>
+
+                <article class="evidence-card">
+                    <span class="pin-head"></span>
+                    <div class="evidence-photo-frame" onclick="abrirLightbox('5.jpg', 'Evidencia #09 — Sendero y Abedules (5.jpg)')">
+                        <img src="5.jpg" alt="Evidencia 5">
+                    </div>
+                    <div class="evidence-meta">
+                        <span class="evidence-code">EVIDENCIA #09</span>
+                        <h3 class="evidence-title">Sendero y Abedules</h3>
+                        <p class="evidence-desc">Paso entre árboles altos hacia el horizonte.</p>
+                    </div>
+                </article>
+
+                <article class="evidence-card">
+                    <span class="pin-head"></span>
+                    <div class="evidence-photo-frame" onclick="abrirLightbox('6.jpg', 'Evidencia #10 — Muralla y Altura (6.jpg)')">
+                        <img src="6.jpg" alt="Evidencia 6">
+                    </div>
+                    <div class="evidence-meta">
+                        <span class="evidence-code">EVIDENCIA #10</span>
+                        <h3 class="evidence-title">Muralla y Altura</h3>
+                        <p class="evidence-desc">Estructura de piedra y vegetación en altura.</p>
+                    </div>
+                </article>
+
+                <article class="evidence-card">
+                    <span class="pin-head"></span>
+                    <div class="evidence-photo-frame" onclick="abrirLightbox('7.jpg', 'Evidencia #11 — Interior en Ruinas (7.jpg)')">
+                        <img src="7.jpg" alt="Evidencia 7">
+                    </div>
+                    <div class="evidence-meta">
+                        <span class="evidence-code">EVIDENCIA #11</span>
+                        <h3 class="evidence-title">Interior en Ruinas</h3>
+                        <p class="evidence-desc">Recinto deteriorado bajo lluvia persistente.</p>
+                    </div>
+                </article>
+
+                <article class="evidence-card">
+                    <span class="pin-head"></span>
+                    <div class="evidence-photo-frame" onclick="abrirLightbox('8.jpg', 'Evidencia #12 — Presencia en Penumbra (8.jpg)')">
+                        <img src="8.jpg" alt="Evidencia 8">
+                    </div>
+                    <div class="evidence-meta">
+                        <span class="evidence-code">EVIDENCIA #12</span>
+                        <h3 class="evidence-title">Presencia en Penumbra</h3>
+                        <p class="evidence-desc">Figuras con ojos brillantes en zona oscura.</p>
+                    </div>
+                </article>
+
+                <article class="evidence-card">
+                    <span class="pin-head"></span>
+                    <div class="evidence-photo-frame" onclick="abrirLightbox('9.jpg', 'Evidencia #13 — Criatura Subterránea (9.jpg)')">
+                        <img src="9.jpg" alt="Evidencia 9">
+                    </div>
+                    <div class="evidence-meta">
+                        <span class="evidence-code">EVIDENCIA #13</span>
+                        <h3 class="evidence-title">Criatura Subterránea</h3>
+                        <p class="evidence-desc">Entidad hostil detectada cerca de enredaderas.</p>
                     </div>
                 </article>
             </div>
@@ -353,7 +509,7 @@
     </main>
 
     <!-- MODAL PARA VER LA FOTO AMPLIADA -->
-    <div class="lightbox-modal" id="lightboxModal" onclick="cerrarLightbox(event)">
+    <div class="lightbox-modal" id="lightboxModal" onclick="cerrarLightbox()">
         <div class="lightbox-content" onclick="event.stopPropagation()">
             <button type="button" class="lightbox-close" onclick="cerrarLightbox()">✕ Cerrar</button>
             <img id="lightboxImg" src="" alt="Vista ampliada">
@@ -380,42 +536,40 @@
             svg.setAttribute('viewBox', `0 0 ${boardRect.width} ${boardRect.height}`);
             svg.innerHTML = '';
 
-            // Conexiones entre chinchetas: 1 -> 2, 2 -> 3 y 1 -> 3
-            const conexiones = [
-                [0, 1],
-                [1, 2],
-                [0, 2]
-            ];
+            // Conecta chinchetas consecutivas y algunos cruces para efecto de red policial
+            for (let i = 0; i < pins.length - 1; i++) {
+                agregarHilo(pins[i], pins[i + 1], boardRect, svg, 16);
+                if (i + 2 < pins.length && i % 2 === 0) {
+                    agregarHilo(pins[i], pins[i + 2], boardRect, svg, 24);
+                }
+            }
+        }
 
-            conexiones.forEach(([idxA, idxB]) => {
-                const pinA = pins[idxA];
-                const pinB = pins[idxB];
-                if (!pinA || !pinB) return;
+        function agregarHilo(pinA, pinB, boardRect, svg, curva) {
+            if (!pinA || !pinB) return;
 
-                const rectA = pinA.getBoundingClientRect();
-                const rectB = pinB.getBoundingClientRect();
+            const rectA = pinA.getBoundingClientRect();
+            const rectB = pinB.getBoundingClientRect();
 
-                const x1 = rectA.left - boardRect.left + rectA.width / 2;
-                const y1 = rectA.top - boardRect.top + rectA.height / 2;
-                const x2 = rectB.left - boardRect.left + rectB.width / 2;
-                const y2 = rectB.top - boardRect.top + rectB.height / 2;
+            const x1 = rectA.left - boardRect.left + rectA.width / 2;
+            const y1 = rectA.top - boardRect.top + rectA.height / 2;
+            const x2 = rectB.left - boardRect.left + rectB.width / 2;
+            const y2 = rectB.top - boardRect.top + rectB.height / 2;
 
-                // Ligera curva hacia abajo para simular tensión del hilo
-                const midX = (x1 + x2) / 2;
-                const midY = (y1 + y2) / 2 + 18;
-                const d = `M ${x1.toFixed(1)} ${y1.toFixed(1)} Q ${midX.toFixed(1)} ${midY.toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}`;
+            const midX = (x1 + x2) / 2;
+            const midY = (y1 + y2) / 2 + curva;
+            const d = `M ${x1.toFixed(1)} ${y1.toFixed(1)} Q ${midX.toFixed(1)} ${midY.toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}`;
 
-                const shadowPath = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-                shadowPath.setAttribute('d', d);
-                shadowPath.setAttribute('class', 'red-thread-shadow');
+            const shadowPath = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+            shadowPath.setAttribute('d', d);
+            shadowPath.setAttribute('class', 'red-thread-shadow');
 
-                const threadPath = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-                threadPath.setAttribute('d', d);
-                threadPath.setAttribute('class', 'red-thread-line');
+            const threadPath = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+            threadPath.setAttribute('d', d);
+            threadPath.setAttribute('class', 'red-thread-line');
 
-                svg.appendChild(shadowPath);
-                svg.appendChild(threadPath);
-            });
+            svg.appendChild(shadowPath);
+            svg.appendChild(threadPath);
         }
 
         function abrirLightbox(src, caption) {
@@ -445,7 +599,7 @@
             }
 
             dibujarHilosRojos();
-            setTimeout(dibujarHilosRojos, 120);
+            setTimeout(dibujarHilosRojos, 150);
         });
 
         window.addEventListener('resize', dibujarHilosRojos);
