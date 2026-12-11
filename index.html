@@ -289,6 +289,53 @@
         <img id="introTitleImg" src="roja.png?v=2" alt="Cicatriz Roja - El Comienzo" class="intro-title-img">
     </div>
 
+    <script>
+        (function initIntroSegura() {
+            let introCerrada = false;
+
+            window.cerrarIntro = function cerrarIntro() {
+                if (introCerrada) return;
+                introCerrada = true;
+
+                const introOverlay = document.getElementById('introOverlay');
+                if (!introOverlay) return;
+
+                introOverlay.style.opacity = '0';
+                introOverlay.style.visibility = 'hidden';
+                introOverlay.style.pointerEvents = 'none';
+
+                setTimeout(() => {
+                    if (introOverlay.parentNode) {
+                        introOverlay.remove();
+                    }
+                }, 900);
+            };
+
+            const img = document.getElementById('introTitleImg');
+            if (img) {
+                const candidatos = [
+                    'roja.png?v=2',
+                    'roja.jpg?v=2',
+                    'roja.jpeg?v=2',
+                    'cicatriz_roja_elcomienzo.png?v=2',
+                    'cicatriz_roja_elcomienzo.jpg?v=2'
+                ];
+                let idx = 0;
+
+                img.addEventListener('error', () => {
+                    idx++;
+                    if (idx < candidatos.length) {
+                        img.src = candidatos[idx];
+                    }
+                });
+            }
+
+            setTimeout(() => {
+                window.cerrarIntro();
+            }, 3500);
+        })();
+    </script>
+
     <!-- CANVAS Y OVERLAY DE AMBIENTACIÓN -->
     <canvas id="bg-canvas"></canvas>
     <div class="ambient-overlay"></div>
@@ -312,5 +359,382 @@
     <!-- SECCIÓN HERO / PRINCIPAL -->
     <section class="hero">
         <h1>El comienzo</h1>
-        <div class="status-badge">🔴 Apertura: 16/12/2026 — 18:0
+        <div class="status-badge">🔴 Apertura: 16/12/2026 — 18:00 hs</div>
 
+        <!-- CAJA PRINCIPAL -->
+        <div class="hero-card" id="heroCard" style="cursor: default;">
+            <div class="hero-card-header">
+                <img src="image.png" alt="Logo Cicatriz Roja" class="creeper-img">
+                <div>
+                    <h3 class="highlight-subtitle">¡Preparate para el Apocalipsis!</h3>
+                    <p>Un servidor hardcore de zombies pensado para sobrevivir en equipo y poner a prueba tus reflejos. Sin Pay-to-Win, pura supervivencia.</p>
+                </div>
+            </div>
+
+            <!-- CAJA DE ENTRADA POR MERCADO PAGO -->
+            <div class="entry-pass-box" aria-label="Entrada al servidor y pago por Mercado Pago">
+                <div class="entry-pass-info">
+                    <span class="entry-price-badge">🎟️ Pase de Entrada</span>
+                    <p class="entry-price-text">La entrada al servidor costará <span class="entry-price-highlight">5 mil pesos</span>.</p>
+                    <p class="entry-alias-text">Transferí directo a Mercado Pago al alias: <span class="entry-alias-code">agus.schappi</span></p>
+                    <p class="entry-receipt-note">📩 Mandá el comprobante por Discord para confirmar tu ingreso.</p>
+                    <button type="button" class="btn-copy-alias" id="btnCopiarAlias" onclick="copiarAliasMP()">📋 Copiar alias: agus.schappi</button>
+                </div>
+            </div>
+
+            <hr>
+            <div class="hero-intro">
+                <h3>Acceso al Servidor</h3>
+                <p style="font-size: 1rem; color: #dddddd;">La dirección de acceso se anunciará por Discord cuando esté lista.</p>
+            </div>
+        </div>
+
+        <div class="btn-group">
+            <a href="Reglas.html" class="btn btn-primary">Ver Reglas y Clanes</a>
+            <a href="video.html" class="btn btn-secondary">🎥 Ver Tráiler</a>
+        </div>
+    </section>
+
+    <!-- SECCIÓN DE CUENTA REGRESIVA -->
+    <section class="features" style="padding-top: 0;">
+        <div class="card" style="max-width: 900px; margin: 0 auto; text-align: center;">
+            <h3 class="highlight-subtitle" style="font-size: 1.6rem; margin-bottom: 10px;">⏳ Cuenta Regresiva para la Apertura</h3>
+            <p>El apocalipsis se desata el <strong>16/12/2026 a las 18:00 hs</strong> (hora de Argentina):</p>
+
+            <div class="countdown-container" id="countdown">
+                <div class="countdown-box">
+                    <div class="countdown-number" id="days">00</div>
+                    <div class="countdown-label">Días</div>
+                </div>
+                <div class="countdown-box">
+                    <div class="countdown-number" id="hours">00</div>
+                    <div class="countdown-label">Horas</div>
+                </div>
+                <div class="countdown-box">
+                    <div class="countdown-number" id="minutes">00</div>
+                    <div class="countdown-label">Minutos</div>
+                </div>
+                <div class="countdown-box">
+                    <div class="countdown-number" id="seconds">00</div>
+                    <div class="countdown-label">Segundos</div>
+                </div>
+            </div>
+            <p style="font-size: 0.85rem; color: #888;">*(Fecha oficial de apertura: 16/12/2026)*</p>
+        </div>
+    </section>
+
+    <!-- SECCIÓN DE POSTULACIÓN / REGISTRO PREVIO Y CREDENCIAL 3D -->
+    <section class="features" style="padding-top: 0;">
+        <div class="section-title">Inscripción de Sobrevivientes</div>
+        <div class="card" style="max-width: 700px; margin: 0 auto;">
+            <h3 style="text-align: center; margin-bottom: 15px;">📝 Anótate para el Arranque</h3>
+            <p style="text-align: center; margin-bottom: 25px;">Dejá tu nick y rol preferido para reservar tu lugar en Cicatriz Roja.</p>
+
+            <form class="postulation-form" onsubmit="enviarPostulacion(event)">
+                <div class="form-group">
+                    <label for="postNick">Nick de Minecraft:</label>
+                    <input type="text" id="postNick" placeholder="Ej: Pebete" required autocomplete="off">
+                </div>
+                <div class="form-group">
+                    <label for="postRol">Rol en el Escuadrón:</label>
+                    <select id="postRol" onchange="mostrarDescripcionRol()">
+                        <option value="Agricultor">Agricultor</option>
+                        <option value="Superviviente">Superviviente</option>
+                        <option value="Explorador">Explorador</option>
+                        <option value="Saqueador">Saqueador</option>
+                        <option value="Investigador">Investigador</option>
+                        <option value="Constructor">Constructor</option>
+                    </select>
+                    <div id="roleDescriptionBox" class="role-description-box">
+                        <strong>¿Qué hace?</strong> <span id="roleDescriptionText">Cultiva y cosecha para el equipo.</span>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="postDiscord">Usuario de Discord (Opcional):</label>
+                    <input type="text" id="postDiscord" placeholder="Ej: usuario#0000 o usuario" autocomplete="off">
+                </div>
+                <button type="submit" id="btnSubmitPost" class="btn btn-primary" style="margin-top: 10px; width: 100%;">Confirmar Postulación</button>
+            </form>
+
+            <div id="postResponse" style="text-align: center; margin-top: 15px; color: #4eff4e; font-weight: bold; display: none; word-break: break-word;"></div>
+
+            <!-- CREDENCIAL INTERACTIVA DE SUPERVIVIENTE -->
+            <div id="survivorIdCard" style="display: none; margin-top: 25px; background: rgba(15, 15, 20, 0.95); border: 2px solid #ff4747; border-radius: 12px; padding: 25px; box-shadow: 0 0 30px rgba(255, 71, 71, 0.4); text-align: left; position: relative; overflow: hidden;">
+                <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(255,71,71,0.3); padding-bottom: 10px; margin-bottom: 15px;">
+                    <span style="font-size: 0.8rem; letter-spacing: 2px; color: #ff4747; font-weight: 900;">⚠️ CICATRIZ ROJA // ID CARD</span>
+                    <span style="font-size: 0.75rem; background: #ff4747; color: #fff; padding: 2px 8px; border-radius: 4px; font-weight: bold;">OFICIAL</span>
+                </div>
+
+                <div style="display: flex; gap: 20px; align-items: center; flex-wrap: wrap; justify-content: center;">
+                    <div style="width: 120px; height: 160px; background: rgba(0,0,0,0.6); border: 1px solid #ff4747; border-radius: 8px; overflow: hidden; display: flex; justify-content: center; align-items: center;">
+                        <canvas id="card_skin_container" style="width: 120px; height: 160px; cursor: grab;"></canvas>
+                    </div>
+                    <div style="flex: 1; min-width: 200px;">
+                        <p style="font-size: 0.75rem; color: #aaa; margin: 0; text-transform: uppercase;">Sobreviviente:</p>
+                        <h3 id="cardNick" style="font-size: 1.5rem; color: #fff; margin: 0 0 10px 0; font-weight: 900;">-</h3>
+
+                        <p style="font-size: 0.75rem; color: #aaa; margin: 0; text-transform: uppercase;">Rol Asignado:</p>
+                        <p id="cardRol" style="font-size: 1.1rem; color: #ff6b6b; margin: 0 0 10px 0; font-weight: bold; text-transform: uppercase;">-</p>
+
+                        <p style="font-size: 0.75rem; color: #aaa; margin: 0; text-transform: uppercase;">Estado:</p>
+                        <p style="font-size: 0.9rem; color: #4eff4e; margin: 0; font-weight: bold;">🟢 LISTO PARA LA APERTURA</p>
+                    </div>
+                </div>
+                <div style="margin-top: 20px; text-align: center;">
+                    <button type="button" class="btn btn-secondary" style="font-size: 0.85rem; padding: 8px 15px; width: 100%;" onclick="alert('¡Credencial guardada en tu navegador! Nos vemos el 16/12.')">🪪 Credencial Registrada</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN DE DESCARGAS Y UTILIDADES -->
+    <section class="features" style="padding-top: 0;">
+        <div class="section-title">Zona de Descargas</div>
+        <div class="card" style="max-width: 1000px; margin: 0 auto;">
+            <h3 style="margin-bottom: 10px;">📦 Archivos y Utilidades del Servidor</h3>
+            <p style="margin-bottom: 20px;">Para evitar problemas de versiones o que falten mods o configuraciones, descargá los elementos esenciales por acá:</p>
+
+            <div class="download-grid">
+                <div class="download-card">
+                    <h4 style="color: #ff4747; margin-bottom: 10px;">⚙️ Pack de Mods (Cliente)</h4>
+                    <p style="font-size: 0.85rem; margin-bottom: 15px;">Optimización y mecánicas del servidor de zombies listos para instalar.</p>
+                    <a href="descargas.html" class="btn btn-secondary" style="font-size: 0.85rem; padding: 8px 15px;">Ir a Descargas</a>
+                </div>
+                <div class="download-card">
+                    <h4 style="color: #ff4747; margin-bottom: 10px;">🗺️ Guía de Supervivencia</h4>
+                    <p style="font-size: 0.85rem; margin-bottom: 15px;">Mini introducción de cómo poder sobrevivir más tiempo sin morir en el intento.</p>
+                    <a href="Reglas.html" class="btn btn-secondary" style="font-size: 0.85rem; padding: 8px 15px;">Ver Guía</a>
+                </div>
+                <div class="download-card">
+                    <h4 style="color: #ff4747; margin-bottom: 10px;">💬 Discord Oficial</h4>
+                    <p style="font-size: 0.85rem; margin-bottom: 15px;">Unite al canal de voz y avisos para coordinar partidas y recibir el acceso cuando esté listo.</p>
+                    <a href="https://discord.gg/KRCZfFrRG" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-discord" style="font-size: 0.85rem; padding: 8px 15px; background: #5865F2; border-color: #5865F2;">Unirse al Discord</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2026 Cicatriz Roja.</p>
+        <p>Servidor hardcore de supervivencia zombie.</p>
+    </footer>
+
+    <!-- SCRIPTS DE SOPORTE -->
+    <script>
+        // Cambiá este valor cuando quieras resetear la lista y el localStorage de todos
+        const LISTA_RESET_ID = 'cicatriz-roja-reset-1';
+
+        function copiarAliasMP() {
+            const alias = 'agus.schappi';
+            const btn = document.getElementById('btnCopiarAlias');
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(alias).catch(() => {});
+            }
+            if (btn) {
+                const textoOriginal = btn.innerHTML;
+                btn.innerHTML = '✅ Alias copiado: agus.schappi';
+                setTimeout(() => {
+                    btn.innerHTML = textoOriginal;
+                }, 2200);
+            }
+        }
+
+        // Fecha de apertura: 16/12/2026 a las 18:00 (hora de Argentina -03:00)
+        const countDownDate = new Date("2026-12-16T18:00:00-03:00").getTime();
+
+        function actualizarCuentaRegresiva() {
+            const container = document.getElementById("countdown");
+            if (!container) return;
+
+            const now = Date.now();
+            const distance = countDownDate - now;
+
+            if (distance <= 0) {
+                container.innerHTML = `<div class="countdown-started">¡El apocalipsis ya comenzó!</div>`;
+                return;
+            }
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            const elDays = document.getElementById("days");
+            const elHours = document.getElementById("hours");
+            const elMinutes = document.getElementById("minutes");
+            const elSeconds = document.getElementById("seconds");
+
+            if (elDays && elHours && elMinutes && elSeconds) {
+                elDays.innerText = String(days).padStart(2, '0');
+                elHours.innerText = String(hours).padStart(2, '0');
+                elMinutes.innerText = String(minutes).padStart(2, '0');
+                elSeconds.innerText = String(seconds).padStart(2, '0');
+            }
+        }
+
+        actualizarCuentaRegresiva();
+        setInterval(actualizarCuentaRegresiva, 1000);
+
+        const descripcionesRoles = {
+            "Agricultor": "Cultiva y cosecha para el equipo.",
+            "Superviviente": "Como puede intenta sobrevivir a todo su entorno.",
+            "Explorador": "Explora nuevos lugares con sus respectivas dificultades.",
+            "Saqueador": "Busca lugares exactos para saquear loot.",
+            "Investigador": "Investiga y busca encantamientos a traves de tradeos.",
+            "Constructor": "Construye y mejora la base."
+        };
+
+        function mostrarDescripcionRol() {
+            const selectRol = document.getElementById('postRol');
+            const textoRol = document.getElementById('roleDescriptionText');
+            if (!selectRol || !textoRol) return;
+
+            const rolSeleccionado = selectRol.value;
+            textoRol.innerText = descripcionesRoles[rolSeleccionado] || "";
+        }
+
+        function resetearLocalStorage() {
+            localStorage.removeItem('survive_postulacion_enviada');
+            localStorage.removeItem('survive_nick_registrado');
+        }
+
+        function aplicarResetPorVersion() {
+            const idGuardado = localStorage.getItem('survive_lista_reset_id');
+            if (idGuardado !== LISTA_RESET_ID) {
+                resetearLocalStorage();
+                localStorage.setItem('survive_lista_reset_id', LISTA_RESET_ID);
+            }
+        }
+
+        function obtenerPostulacionGuardada() {
+            const raw = localStorage.getItem('survive_postulacion_enviada');
+            if (!raw) return null;
+            try {
+                const parsed = JSON.parse(raw);
+                if (parsed && parsed.nick) return parsed;
+            } catch (e) {}
+            return null;
+        }
+
+        function mensajeBloqueoNavegador(usuario) {
+            return `Ya enviaste una postulación desde este navegador ( "${usuario}" ). Solo se permite una inscripción por navegador.`;
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            aplicarResetPorVersion();
+
+            const temaGuardado = localStorage.getItem('survive_client_theme') || 'dawn';
+            if (temaGuardado === 'mcpvp') {
+                document.body.classList.add('theme-mcpvp');
+            } else {
+                document.body.classList.remove('theme-mcpvp');
+            }
+
+            mostrarDescripcionRol();
+
+            const datosGuardados = obtenerPostulacionGuardada();
+            if (datosGuardados) {
+                const responseDiv = document.getElementById('postResponse');
+                if (responseDiv) {
+                    responseDiv.style.display = 'block';
+                    responseDiv.style.color = '#ff8585';
+                    responseDiv.innerText = mensajeBloqueoNavegador(datosGuardados.nick);
+                }
+                if (typeof mostrarCredencialID === 'function') {
+                    mostrarCredencialID(datosGuardados.nick, datosGuardados.rol);
+                }
+            }
+        });
+
+        async function enviarPostulacion(event) {
+            event.preventDefault();
+
+            const nickInput = document.getElementById('postNick');
+            const rolSelect = document.getElementById('postRol');
+            const discordInput = document.getElementById('postDiscord');
+            const submitBtn = document.getElementById('btnSubmitPost');
+            const responseDiv = document.getElementById('postResponse');
+
+            const yaRegistrado = obtenerPostulacionGuardada();
+            if (yaRegistrado) {
+                if (responseDiv) {
+                    responseDiv.style.display = 'block';
+                    responseDiv.style.color = '#ff8585';
+                    responseDiv.innerText = mensajeBloqueoNavegador(yaRegistrado.nick);
+                }
+                if (typeof mostrarCredencialID === 'function') {
+                    mostrarCredencialID(yaRegistrado.nick, yaRegistrado.rol);
+                }
+                return;
+            }
+
+            const nick = nickInput ? nickInput.value.trim() : '';
+            const rol = rolSelect ? rolSelect.value : 'Superviviente';
+            const discord = discordInput ? discordInput.value.trim() : '';
+
+            if (!nick) return;
+
+            if (submitBtn) {
+                submitBtn.disabled = true;
+                submitBtn.innerText = 'Enviando...';
+            }
+
+            const endpoint = typeof FORM_ENDPOINT === 'string' ? FORM_ENDPOINT.trim() : '';
+
+            if (endpoint && !endpoint.includes('TU_ID_AQUI')) {
+                try {
+                    await fetch(endpoint, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Accept': 'application/json'
+                        },
+                        body: JSON.stringify({
+                            tipo: 'inscripcion_sobreviviente',
+                            nick,
+                            rol,
+                            discord
+                        })
+                    });
+                } catch (e) {}
+            }
+
+            const RANKING_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbxQv9Yr2kWeDw3rEsEuGzXauLWhG4aW4IZXuZ8A5inyfqmMMaEPMQyKCJwwkPzEfIA/exec';
+
+            if (RANKING_WEBHOOK_URL) {
+                try {
+                    await fetch(RANKING_WEBHOOK_URL, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                        body: JSON.stringify({ nick, rol, clan: '' })
+                    });
+                } catch (errRanking) {
+                    console.error('Error fetch ranking:', errRanking);
+                }
+            }
+
+            const datosInscripcion = { nick, rol, discord, kills: 0 };
+            localStorage.setItem('survive_lista_reset_id', LISTA_RESET_ID);
+            localStorage.setItem('survive_postulacion_enviada', JSON.stringify(datosInscripcion));
+            localStorage.setItem('survive_nick_registrado', nick);
+
+            if (typeof mostrarCredencialID === 'function') {
+                mostrarCredencialID(nick, rol);
+            }
+
+            if (responseDiv) {
+                responseDiv.style.display = 'block';
+                responseDiv.style.color = '#4eff4e';
+                responseDiv.innerText = `✅ ¡Inscripción enviada! Sobreviviente "${nick}" registrado con el rol ${rol}.`;
+            }
+
+            if (submitBtn) {
+                submitBtn.disabled = false;
+                submitBtn.innerText = 'Confirmar Postulación';
+            }
+        }
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>
