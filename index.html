@@ -475,6 +475,9 @@
 
     <!-- SCRIPTS DE SOPORTE -->
     <script>
+        // Cambiá este valor cuando quieras resetear la lista para todos los visitantes
+        const INVITE_LIST_VERSION = '2026-12-11-reset-v1';
+
         function copiarAliasMP() {
             const alias = 'agus.schappi';
             const btn = document.getElementById('btnCopiarAlias');
@@ -544,6 +547,19 @@
             textoRol.innerText = descripcionesRoles[rolSeleccionado] || "";
         }
 
+        function limpiarAlmacenamientoInscripcion() {
+            localStorage.removeItem('survive_postulacion_enviada');
+            localStorage.removeItem('survive_nick_registrado');
+        }
+
+        function sincronizarVersionLista() {
+            const versionGuardada = localStorage.getItem('survive_invite_list_version');
+            if (versionGuardada !== INVITE_LIST_VERSION) {
+                limpiarAlmacenamientoInscripcion();
+                localStorage.setItem('survive_invite_list_version', INVITE_LIST_VERSION);
+            }
+        }
+
         function obtenerPostulacionGuardada() {
             const raw = localStorage.getItem('survive_postulacion_enviada');
             if (!raw) return null;
@@ -555,6 +571,8 @@
         }
 
         window.addEventListener('DOMContentLoaded', () => {
+            sincronizarVersionLista();
+
             const temaGuardado = localStorage.getItem('survive_client_theme') || 'dawn';
             if (temaGuardado === 'mcpvp') {
                 document.body.classList.add('theme-mcpvp');
@@ -623,6 +641,7 @@
                         },
                         body: JSON.stringify({
                             tipo: 'inscripcion_sobreviviente',
+                            listVersion: INVITE_LIST_VERSION,
                             nick,
                             rol,
                             discord
@@ -638,14 +657,26 @@
                     await fetch(RANKING_WEBHOOK_URL, {
                         method: 'POST',
                         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                        body: JSON.stringify({ nick, rol, clan: '' })
+                        body: JSON.stringify({
+                            nick,
+                            rol,
+                            clan: '',
+                            listVersion: INVITE_LIST_VERSION
+                        })
                     });
                 } catch (errRanking) {
                     console.error('Error fetch ranking:', errRanking);
                 }
             }
 
-            const datosInscripcion = { nick, rol, discord, kills: 0 };
+            const datosInscripcion = {
+                nick,
+                rol,
+                discord,
+                kills: 0,
+                listVersion: INVITE_LIST_VERSION
+            };
+            localStorage.setItem('survive_invite_list_version', INVITE_LIST_VERSION);
             localStorage.setItem('survive_postulacion_enviada', JSON.stringify(datosInscripcion));
             localStorage.setItem('survive_nick_registrado', nick);
 
