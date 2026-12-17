@@ -176,7 +176,7 @@ a:focus-visible, button:focus-visible {
   overflow: hidden;
   box-shadow: 0 0 12px rgba(255, 31, 51, .28);
 }
-.brand__mark img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; image-rendering: auto; }
+.brand__mark img { width: 100%; height: 100%; object-fit: contain; border-radius: 50%; image-rendering: auto; }
 .brand__name {
   font-family: var(--font-display);
   font-weight: 400;
@@ -3137,7 +3137,7 @@ body.clan-theme-active .page-head { background: linear-gradient(180deg, rgba(255
    Se suma a la identidad negro/blanco/rojo existente
    ========================================================= */
 
-/* ---------- Fondo: ciudad de noche con ventanas encendidas ---------- */
+/* ---------- Fondo ---------- */
 body {
   background: var(--black);
 }
@@ -3146,7 +3146,7 @@ body {
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background: #05060c url("assets/bg-city.svg") center center / cover no-repeat;
+  background: #05060c url("image_25ba41.jpg") center center / cover no-repeat;
 }
 .bg-road.is-live { background-image: none; }
 .bg-road > svg {
