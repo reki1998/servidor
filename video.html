@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Cicatriz Roja — Tráiler y Evidencias</title>
+  <meta name="description" content="Tráiler oficial y tablero de evidencias con hilos rojos del servidor hardcore Cicatriz Roja.">
+  <meta name="theme-color" content="#050505">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Cicatriz Roja">
+  <meta property="og:title" content="Cicatriz Roja — Tráiler y Evidencias">
+  <meta property="og:description" content="Tráiler y registros visuales de Cicatriz Roja.">
+  <meta property="og:image" content="assets/logo.png">
+  <meta property="og:image:width" content="1024">
+  <meta property="og:image:height" content="1024">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="assets/logo.png" type="image/png">
+  <link rel="apple-touch-icon" href="assets/logo.png">
+  <link rel="preload" href="assets/fonts/anton-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/fonts.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <a class="skip-link" href="#top">Saltar al contenido</a>
+
+  <!-- ============ FONDO Y CAPAS ============ -->
+  <div class="bg-road" aria-hidden="true"></div>
+  <canvas class="bg-lines" id="bgLines" aria-hidden="true"></canvas>
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- ============ NAV ============ -->
+  <header class="nav" id="nav">
+    <div class="wrap nav__inner">
+      <a class="brand" href="index.html" aria-label="Cicatriz Roja — inicio">
+        <span class="brand__mark" aria-hidden="true">
+          <img src="assets/logo.png" alt="" width="32" height="32" decoding="async">
+        </span>
+        <span class="brand__name">CICATRIZ <b>ROJA</b></span>
+      </a>
+      <nav class="nav__links" id="navLinks" aria-label="Secciones">
+        <a href="index.html">Inicio</a>
+        <a href="video.html" class="is-active" aria-current="page">Introducción</a>
+        <a href="Reglas.html">Reglas</a>
+        <a href="descargas.html">Descargas</a>
+        <a href="estadisticas.html">Estadísticas</a>
+      </nav>
+      <div class="nav__actions">
+        <a class="btn btn--red btn--small" href="https://discord.gg/phx9CWcKx" data-invite-link target="_blank" rel="noopener">Entrar</a>
+        <button class="nav__burger" id="navBurger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="navLinks"><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- ============ CABECERA DE PÁGINA ============ -->
+    <section class="page-head" aria-labelledby="pageTitle">
+      <div class="page-head__beams" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <div class="wrap page-head__inner">
+        <p class="eyebrow reveal"><i></i> Cicatriz Roja · Archivo audiovisual</p>
+        <h1 class="page-head__title reveal" id="pageTitle" style="--d:.06s"><span>Tráiler &amp;</span><span class="is-red">Evidencias</span></h1>
+        <p class="page-head__lead reveal" style="--d:.16s">Tráiler oficial y tablero de evidencias con hilos rojos del servidor hardcore Cicatriz Roja.</p>
+        <div class="page-head__meta reveal" style="--d:.24s">
+          <span><b>CR–001</b> / Archivo en video</span>
+          <a class="hero__scroll" href="#trailer"><i></i> Deslizá para ver el tráiler</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TRÁILER ============ -->
+    <section class="section" id="trailer">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div>
+            <p class="section-label"><span>(01)</span> Tráiler oficial</p>
+            <h2 class="section-title">Mirá antes de <em>entrar</em>.</h2>
+          </div>
+        </div>
+
+        <div class="trailer-box reveal" style="--d:.06s">
+          <div class="trailer-box__stage" id="trailerContainer">
+            <video id="trailerVideo" controls preload="metadata" playsinline poster="roja.png">
+              <source src="video.mp4" type="video/mp4">
+              Tu navegador no puede reproducir el video. <a href="video.mp4">Descargalo acá</a>.
+            </video>
+          </div>
+          <p class="trailer-note">Si el video no carga, <a href="video.mp4" target="_blank" rel="noopener">abrilo en una pestaña nueva</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TABLERO DE EVIDENCIAS ============ -->
+    <section class="section section--tight" id="evidencias">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div>
+            <p class="section-label"><span>(02)</span> Tablero de evidencias</p>
+            <h2 class="section-title">Archivo <em>abierto</em>.</h2>
+          </div>
+        </div>
+
+        <div class="corkboard reveal" id="corkboard" style="--d:.05s">
+          <p class="corkboard__tag">📌 Archivo Cicatriz Roja // Conexiones activas</p>
+
+          <!-- Hilos rojos dibujados dinámicamente entre las chinchetas -->
+          <svg class="red-threads-svg" id="redThreadsSvg" aria-hidden="true"></svg>
+
+          <div class="evidence-grid" id="evidenceGrid">
+            <article class="evidence-card">
+              <span class="pin-head" aria-hidden="true"></span>
+              <button type="button" class="evidence-photo-frame" data-lightbox="paisaje1.jpg" data-caption="Evidencia #01 — Paisaje 1 (paisaje1.jpg)" aria-label="Ampliar Evidencia #01: Paisaje 1">
+                <img src="paisaje1.jpg" alt="Paisaje 1" loading="lazy">
+              </button>
+              <div class="evidence-meta">
+                <span class="evidence-code">Evidencia #01</span>
+                <h3 class="evidence-title">Paisaje 1</h3>
+                <p class="evidence-desc">Registro inicial del entorno y zona exterior.</p>
+              </div>
+            </article>
+
+            <article class="evidence-card">
+              <span class="pin-head" aria-hidden="true"></span>
+              <button type="button" class="evidence-photo-frame" data-lightbox="paisaje2.jpg" data-caption="Evidencia #02 — Paisaje 2 (paisaje2.jpg)" aria-label="Ampliar Evidencia #02: Paisaje 2">
+                <img src="paisaje2.jpg" alt="Paisaje 2" loading="lazy">
+              </button>
+              <div class="evidence-meta">
+                <span class="evidence-code">Evidencia #02</span>
+                <h3 class="evidence-title">Paisaje 2</h3>
+                <p class="evidence-desc">Segundo punto de reconocimiento del mapa.</p>
+              </div>
+            </article>
+
+            <article class="evidence-card">
+              <span class="pin-head" aria-hidden="true"></span>
+              <button type="button" class="evidence-photo-frame" data-lightbox="zombies1-jpg.jpg" data-caption="Evidencia #03 — Zombies (zombies1-jpg.jpg)" aria-label="Ampliar Evidencia #03: Amenaza Zombie">
+                <img src="zombies1-jpg.jpg" alt="Zombies 1" loading="lazy">
+              </button>
+              <div class="evidence-meta">
+                <span class="evidence-code">Evidencia #03</span>
+                <h3 class="evidence-title">Amenaza Zombie</h3>
+                <p class="evidence-desc">Avistamiento de infectados en el sector.</p>
+              </div>
+            </article>
+
+            <article class="evidence-card">
+              <span class="pin-head" aria-hidden="true"></span>
+              <button type="button" class="evidence-photo-frame" data-lightbox="16.jpg" data-caption="Evidencia #04 — Ruta y Vehículo (16.jpg)" aria-label="Ampliar Evidencia #04: Carretera y Vehículo">
+                <img src="16.jpg" alt="Evidencia 16" loading="lazy">
+              </button>
+              <div class="evidence-meta">
+                <span class="evidence-code">Evidencia #04</span>
+                <h3 class="evidence-title">Carretera y Vehículo</h3>
+                <p class="evidence-desc">Avance por ruta fortificada entre bruma.</p>
+              </div>
+            </article>
+
+            <article class="evidence-card">
+              <span class="pin-head" aria-hidden="true"></span>
+              <button type="button" class="evidence-photo-frame" data-lightbox="1.jpg" data-caption="Evidencia #05 — Noria Abandonada (1.jpg)" aria-label="Ampliar Evidencia #05: Noria Abandonada I">
+                <img src="1.jpg" alt="Evidencia 1" loading="lazy">
+              </button>
+              <div class="evidence-meta">
+                <span class="evidence-code">Evidencia #05</span>
+                <h3 class="evidence-title">Noria Abandonada I</h3>
+                <p class="evidence-desc">Estructura en ruinas cubierta por vegetación.</p>
+              </div>
+            </article>
+
+            <article class="evidence-card">
+              <span class="pin-head" aria-hidden="true"></span>
+              <button type="button" class="evidence-photo-frame" data-lightbox="2.jpg" data-caption="Evidencia #06 — Perspectiva de Noria (2.jpg)" aria-label="Ampliar Evidencia #06: Noria Abandonada II">
+                <img src="2.jpg" alt="Evidencia 2" loading="lazy">
+              </button>
+              <div class="evidence-meta">
+                <span class="evidence-code">Evidencia #06</span>
+                <h3 class="evidence-title">Noria Abandonada II</h3>
+                <p class="evidence-desc">Ángulo desde zona alta con lluvia y niebla.</p>
+              </div>
+            </article>
+
+            <article class="evidence-card">
+              <span class="pin-head" aria-hidden="true"></span>
+              <button type="button" class="evidence-photo-frame" data-lightbox="3.jpg" data-caption="Evidencia #07 — Bosque y Barranco (3.jpg)" aria-label="Ampliar Evidencia #07: Bosque y Barranco">
+                <img src="3.jpg" alt="Evidencia 3" loading="lazy">
+              </button>
+              <div class="evidence-meta">
+                <span class="evidence-code">Evidencia #07</span>
+                <h3 class="evidence-title">Bosque y Barranco</h3>
+                <p class="evidence-desc">Arbolado denso junto a terreno elevado.</p>
+              </div>
+            </article>
+
+            <article class="evidence-card">
+              <span class="pin-head" aria-hidden="true"></span>
+              <button type="button" class="evidence-photo-frame" data-lightbox="4.jpg" data-caption="Evidencia #08 — Arboleda y Ladera (4.jpg)" aria-label="Ampliar Evidencia #08: Ladera Arbolada">
+                <img src="4.jpg" alt="Evidencia 4" loading="lazy">
+              </button>
+              <div class="evidence-meta">
+                <span class="evidence-code">Evidencia #08</span>
+                <h3 class="evidence-title">Ladera Arbolada</h3>
+                <p class="evidence-desc">Registro del relieve boscoso en el sector.</p>
+              </div>
+            </article>
+
+            <article class="evidence-card">
+              <span class="pin-head" aria-hidden="true"></span>
+              <button type="button" class="evidence-photo-frame" data-lightbox="5.jpg" data-caption="Evidencia #09 — Sendero y Abedules (5.jpg)" aria-label="Ampliar Evidencia #09: Sendero y Abedules">
+                <img src="5.jpg" alt="Evidencia 5" loading="lazy">
+              </button>
+              <div class="evidence-meta">
+                <span class="evidence-code">Evidencia #09</span>
+                <h3 class="evidence-title">Sendero y Abedules</h3>
+                <p class="evidence-desc">Paso entre árboles altos hacia el horizonte.</p>
+              </div>
+            </article>
+
+            <article class="evidence-card">
+              <span class="pin-head" aria-hidden="true"></span>
+              <button type="button" class="evidence-photo-frame" data-lightbox="6.jpg" data-caption="Evidencia #10 — Muralla y Altura (6.jpg)" aria-label="Ampliar Evidencia #10: Muralla y Altura">
+                <img src="6.jpg" alt="Evidencia 6" loading="lazy">
+              </button>
+              <div class="evidence-meta">
+                <span class="evidence-code">Evidencia #10</span>
+                <h3 class="evidence-title">Muralla y Altura</h3>
+                <p class="evidence-desc">Estructura de piedra y vegetación en altura.</p>
+              </div>
+            </article>
+
+            <article class="evidence-card">
+              <span class="pin-head" aria-hidden="true"></span>
+              <button type="button" class="evidence-photo-frame" data-lightbox="7.jpg" data-caption="Evidencia #11 — Interior en Ruinas (7.jpg)" aria-label="Ampliar Evidencia #11: Interior en Ruinas">
+                <img src="7.jpg" alt="Evidencia 7" loading="lazy">
+              </button>
+              <div class="evidence-meta">
+                <span class="evidence-code">Evidencia #11</span>
+                <h3 class="evidence-title">Interior en Ruinas</h3>
+                <p class="evidence-desc">Recinto deteriorado bajo lluvia persistente.</p>
+              </div>
+            </article>
+
+            <article class="evidence-card">
+              <span class="pin-head" aria-hidden="true"></span>
+              <button type="button" class="evidence-photo-frame" data-lightbox="8.jpg" data-caption="Evidencia #12 — Presencia en Penumbra (8.jpg)" aria-label="Ampliar Evidencia #12: Presencia en Penumbra">
+                <img src="8.jpg" alt="Evidencia 8" loading="lazy">
+              </button>
+              <div class="evidence-meta">
+                <span class="evidence-code">Evidencia #12</span>
+                <h3 class="evidence-title">Presencia en Penumbra</h3>
+                <p class="evidence-desc">Figuras con ojos brillantes en zona oscura.</p>
+              </div>
+            </article>
+
+            <article class="evidence-card">
+              <span class="pin-head" aria-hidden="true"></span>
+              <button type="button" class="evidence-photo-frame" data-lightbox="9.jpg" data-caption="Evidencia #13 — Criatura Subterránea (9.jpg)" aria-label="Ampliar Evidencia #13: Criatura Subterránea">
+                <img src="9.jpg" alt="Evidencia 9" loading="lazy">
+              </button>
+              <div class="evidence-meta">
+                <span class="evidence-code">Evidencia #13</span>
+                <h3 class="evidence-title">Criatura Subterránea</h3>
+                <p class="evidence-desc">Entidad hostil detectada cerca de enredaderas.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CTA FINAL ============ -->
+    <section class="section section--tight" aria-label="Invitación al servidor">
+      <div class="wrap">
+        <div class="cta reveal">
+          <p class="cta__label"><span>Última parada</span></p>
+          <h2 class="cta__title">¿ENTRÁS O TE QUEDÁS <span>MIRANDO</span>?</h2>
+          <p class="cta__text">La invitación está abierta y el servidor también. Las ganas las ponés vos.</p>
+          <div class="cta__actions">
+            <a class="btn btn--red btn--big" href="https://discord.gg/phx9CWcKx" data-invite-link target="_blank" rel="noopener">Unirme al servidor <span aria-hidden="true">→</span></a>
+            <button class="btn btn--ghost btn--big" type="button" data-copy-invite><span class="btn__label">Copiar invitación</span></button>
+          </div>
+          <p class="cta__note">Al entrar aceptás las reglas de la casa.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ VISOR DE EVIDENCIAS (LIGHTBOX) ============ -->
+  <div class="lightbox" id="lightboxModal" role="dialog" aria-modal="true" aria-labelledby="lightboxCaption" hidden>
+    <div class="lightbox__content">
+      <button type="button" class="lightbox__close" id="lightboxClose">✕ Cerrar</button>
+      <img class="lightbox__img" id="lightboxImg" src="" alt="Vista ampliada">
+      <p class="lightbox__fallback" id="lightboxFallback" hidden>No se pudo cargar esta imagen.</p>
+      <p class="lightbox__caption" id="lightboxCaption"></p>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <a class="brand" href="index.html" aria-label="Cicatriz Roja — inicio">
+        <span class="brand__mark" aria-hidden="true">
+          <img src="assets/logo.png" alt="" width="32" height="32" decoding="async">
+        </span>
+        <span class="brand__name">CICATRIZ <b>ROJA</b></span>
+      </a>
+      <p class="footer__note">© 2026 Cicatriz Roja · Servidor hardcore de supervivencia zombie.</p>
+      <div class="footer__links">
+        <a class="footer__link" href="index.html">Inicio</a>
+        <a class="footer__link" href="video.html">Introducción</a>
+        <a class="footer__link" href="Reglas.html">Reglas</a>
+        <a class="footer__link" href="descargas.html">Descargas</a>
+        <a class="footer__link" href="estadisticas.html">Estadísticas</a>
+        <a class="footer__link" href="#top">Volver arriba ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+  <script>
+    (function () {
+      /* ---------- Fotos faltantes: mostramos un cartel en vez de una imagen rota ---------- */
+      const grid = document.getElementById('evidenceGrid');
+      if (grid) {
+        grid.querySelectorAll('.evidence-photo-frame img').forEach(function (img) {
+          function marcarFalta() {
+            const frame = img.closest('.evidence-photo-frame');
+            if (frame) frame.classList.add('is-missing');
+          }
+          img.addEventListener('error', marcarFalta);
+          if (img.complete && img.naturalWidth === 0) marcarFalta();
+        });
+      }
+
+      /* ---------- Hilos rojos entre las chinchetas ---------- */
+      const board = document.getElementById('corkboard');
+      const svg = document.getElementById('redThreadsSvg');
+
+      function dibujarHilosRojos() {
+        if (!board || !svg) return;
+        const pins = Array.from(board.querySelectorAll('.pin-head'));
+        if (pins.length < 2) return;
+        const boardRect = board.getBoundingClientRect();
+        if (!boardRect.width || !boardRect.height) return;
+        svg.setAttribute('viewBox', '0 0 ' + boardRect.width.toFixed(1) + ' ' + boardRect.height.toFixed(1));
+        svg.innerHTML = '';
+        for (let i = 0; i < pins.length - 1; i++) {
+          agregarHilo(pins[i], pins[i + 1], boardRect, svg, 16);
+          if (i + 2 < pins.length && i % 2 === 0) {
+            agregarHilo(pins[i], pins[i + 2], boardRect, svg, 24);
+          }
+        }
+      }
+
+      function agregarHilo(pinA, pinB, boardRect, svg, curva) {
+        if (!pinA || !pinB) return;
+        const rectA = pinA.getBoundingClientRect();
+        const rectB = pinB.getBoundingClientRect();
+        const x1 = rectA.left - boardRect.left + rectA.width / 2;
+        const y1 = rectA.top - boardRect.top + rectA.height / 2;
+        const x2 = rectB.left - boardRect.left + rectB.width / 2;
+        const y2 = rectB.top - boardRect.top + rectB.height / 2;
+        const midX = (x1 + x2) / 2;
+        const midY = (y1 + y2) / 2 + curva;
+        const d = 'M ' + x1.toFixed(1) + ' ' + y1.toFixed(1) +
+          ' Q ' + midX.toFixed(1) + ' ' + midY.toFixed(1) +
+          ' ' + x2.toFixed(1) + ' ' + y2.toFixed(1);
+
+        const shadowPath = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        shadowPath.setAttribute('d', d);
+        shadowPath.setAttribute('class', 'red-thread-shadow');
+
+        const threadPath = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        threadPath.setAttribute('d', d);
+        threadPath.setAttribute('class', 'red-thread-line');
+
+        svg.appendChild(shadowPath);
+        svg.appendChild(threadPath);
+      }
+
+      window.addEventListener('load', dibujarHilosRojos);
+      window.addEventListener('resize', dibujarHilosRojos);
+      if ('ResizeObserver' in window && board) {
+        new ResizeObserver(dibujarHilosRojos).observe(board);
+      }
+      dibujarHilosRojos();
+      setTimeout(dibujarHilosRojos, 300);
+
+      /* ---------- Visor de evidencias (lightbox) ---------- */
+      const modal = document.getElementById('lightboxModal');
+      const modalImg = document.getElementById('lightboxImg');
+      const modalCap = document.getElementById('lightboxCaption');
+      const modalFallback = document.getElementById('lightboxFallback');
+      const closeBtn = document.getElementById('lightboxClose');
+      let ultimoFoco = null;
+
+      function abrirLightbox(frame) {
+        if (!modal || !modalImg || !modalCap) return;
+        if (frame.classList.contains('is-missing')) return;
+        ultimoFoco = frame;
+        modalCap.textContent = frame.getAttribute('data-caption') || '';
+        if (modalFallback) modalFallback.hidden = true;
+        modalImg.hidden = false;
+        modalImg.alt = frame.getAttribute('data-caption') || 'Evidencia ampliada';
+        modalImg.src = frame.getAttribute('data-lightbox');
+        modal.hidden = false;
+        document.body.classList.add('is-locked');
+        if (closeBtn) closeBtn.focus();
+      }
+
+      function cerrarLightbox() {
+        if (!modal || modal.hidden) return;
+        modal.hidden = true;
+        document.body.classList.remove('is-locked');
+        modalImg.removeAttribute('src');
+        if (ultimoFoco && typeof ultimoFoco.focus === 'function') ultimoFoco.focus();
+      }
+
+      document.querySelectorAll('.evidence-photo-frame[data-lightbox]').forEach(function (frame) {
+        frame.addEventListener('click', function () { abrirLightbox(frame); });
+      });
+
+      if (modalImg) {
+        modalImg.addEventListener('error', function () {
+          if (!modalImg.getAttribute('src')) return;
+          modalImg.hidden = true;
+          if (modalFallback) modalFallback.hidden = false;
+        });
+      }
+      if (closeBtn) closeBtn.addEventListener('click', cerrarLightbox);
+      if (modal) {
+        modal.addEventListener('click', function (e) {
+          if (e.target === modal) cerrarLightbox();
+        });
+      }
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') cerrarLightbox();
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Cicatriz Roja — Invitación privada al servidor</title>
+  <meta name="description" content="Cicatriz Roja es una comunidad privada de gente que deja marca. Entrás por invitación.">
+  <meta name="theme-color" content="#050505">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Cicatriz Roja">
+  <meta property="og:title" content="Cicatriz Roja — Invitación privada al servidor">
+  <meta property="og:description" content="Comunidad privada de gente que deja marca. Entrás por invitación.">
+  <meta property="og:image" content="assets/logo.png">
+  <meta property="og:image:width" content="1024">
+  <meta property="og:image:height" content="1024">
+  <meta property="og:image:alt" content="Cicatriz Roja — invitación privada al servidor">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="assets/logo.png" type="image/png">
+  <link rel="apple-touch-icon" href="assets/logo.png">
+  <link rel="preload" href="assets/fonts/anton-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/fonts.css">
+  <link rel="stylesheet" href="styles.css">
+  <noscript><style>.intro{display:none!important}body.is-locked{overflow:auto!important}</style></noscript>
+</head>
+<body class="is-locked">
+
+  <a class="skip-link" href="#top">Saltar al contenido</a>
+
+  <!-- ============ INTRO (15 s, ~7 s en celular) ============ -->
+  <div class="intro" id="intro">
+    <div class="intro__bg" aria-hidden="true">
+      <div class="intro__grid"></div>
+      <div class="intro__beams"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="intro__blocks">
+        <i class="mc-cube mc-cube--a"><b></b><b></b><b></b></i>
+        <i class="mc-cube mc-cube--b"><b></b><b></b><b></b></i>
+        <i class="mc-cube mc-cube--c"><b></b><b></b><b></b></i>
+        <i class="mc-cube mc-cube--d"><b></b><b></b><b></b></i>
+        <i class="mc-cube mc-cube--e"><b></b><b></b><b></b></i>
+        <i class="mc-cube mc-cube--f"><b></b><b></b><b></b></i>
+      </div>
+    </div>
+    <div class="intro__dirt" aria-hidden="true">
+      <svg preserveAspectRatio="none" shape-rendering="crispEdges">
+        <defs>
+          <pattern id="introDirt" width="64" height="64" patternUnits="userSpaceOnUse">
+            <rect width="64" height="64" fill="#1b0d0d"/>
+            <rect x="0" y="0" width="16" height="8" fill="#120909"/>
+            <rect x="32" y="20" width="12" height="8" fill="#120909"/>
+            <rect x="8" y="44" width="16" height="8" fill="#120909"/>
+            <rect x="48" y="52" width="16" height="12" fill="#120909"/>
+            <rect x="16" y="4" width="12" height="8" fill="#251111"/>
+            <rect x="44" y="8" width="12" height="12" fill="#251111"/>
+            <rect x="20" y="28" width="12" height="8" fill="#251111"/>
+            <rect x="4" y="56" width="12" height="8" fill="#251111"/>
+            <rect x="40" y="36" width="12" height="4" fill="#251111"/>
+            <rect x="28" y="12" width="8" height="8" fill="#301414"/>
+            <rect x="0" y="24" width="8" height="12" fill="#301414"/>
+            <rect x="52" y="28" width="8" height="8" fill="#301414"/>
+            <rect x="20" y="44" width="8" height="8" fill="#301414"/>
+            <rect x="36" y="56" width="8" height="4" fill="#301414"/>
+            <rect x="12" y="16" width="8" height="4" fill="#0c0606"/>
+            <rect x="40" y="24" width="8" height="8" fill="#0c0606"/>
+            <rect x="24" y="40" width="8" height="8" fill="#0c0606"/>
+            <rect x="56" y="16" width="8" height="8" fill="#0c0606"/>
+            <rect x="0" y="48" width="8" height="8" fill="#0c0606"/>
+            <rect x="8" y="8" width="8" height="4" fill="#0c0606"/>
+            <rect x="48" y="0" width="4" height="4" fill="#4b1b1b"/>
+            <rect x="12" y="36" width="4" height="4" fill="#4b1b1b"/>
+            <rect x="36" y="48" width="4" height="4" fill="#4b1b1b"/>
+            <rect x="28" y="60" width="4" height="4" fill="#4b1b1b"/>
+            <rect x="60" y="40" width="4" height="4" fill="#4b1b1b"/>
+          </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#introDirt)"/>
+      </svg>
+    </div>
+    <div class="intro__scar" aria-hidden="true">
+      <span class="intro__scar-white"></span>
+      <span class="intro__scar-red"></span>
+    </div>
+    <div class="intro__flash" aria-hidden="true"></div>
+
+    <header class="intro__top">
+      <span class="intro__tag">CICATRIZ ROJA <b>//</b> INVITACIÓN PRIVADA</span>
+      <div class="intro__tools">
+        <button class="intro__skip intro__sound" id="introSound" type="button" aria-pressed="false">Sonido: no</button>
+        <button class="intro__skip" id="skipIntro" type="button">Saltar intro <span aria-hidden="true">→</span></button>
+      </div>
+    </header>
+
+    <div class="intro__stage">
+      <div class="intro__scene">
+        <p class="intro__kicker"><i></i> ACCESO RESTRINGIDO · INVITACIÓN N.º 001</p>
+        <p class="intro__boot"><span class="intro__boot-prompt">&gt;</span> <span id="bootText"></span><span class="intro__caret" aria-hidden="true"></span></p>
+      </div>
+
+      <div class="intro__hero">
+        <h1 class="intro__title">
+          <span class="intro__line"><span class="intro__word">CICATRIZ</span></span>
+          <span class="intro__line intro__line--red"><span class="intro__word intro__word--red" aria-label="ROJA"><span class="intro__letter" aria-hidden="true">R</span><span class="intro__letter" aria-hidden="true">O</span><span class="intro__j" aria-hidden="true"><span class="intro__j-size">J</span><span class="intro__j-half intro__j-half--top">J</span><span class="intro__j-half intro__j-half--bottom">J</span><span class="intro__j-crack"></span><i class="intro__j-chip intro__j-chip--1"></i><i class="intro__j-chip intro__j-chip--2"></i><i class="intro__j-chip intro__j-chip--3"></i></span><span class="intro__letter intro__letter--a" aria-hidden="true">A</span></span></span>
+        </h1>
+        <p class="intro__tagline">No es un servidor más. <em>Es donde dejás marca.</em></p>
+
+        <div class="intro__load" aria-hidden="true">
+          <p class="intro__load-label" id="introLoadLabel">Cargando Cicatriz Roja</p>
+          <p class="intro__load-status"><span id="introLoadStatus">Generando terreno</span><span class="intro__load-dots"><i></i><i></i><i></i></span></p>
+          <div class="intro__load-meter">
+            <span class="intro__load-pct" id="introLoadPct">0%</span>
+            <span class="intro__load-bar"><i id="introLoadBar"></i></span>
+          </div>
+          <div class="intro__load-icon">
+            <span class="intro__load-screen">
+              <i class="mc-cube"><b></b><b></b><b></b></i>
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="intro__bottom">
+      <div class="intro__meta"><span id="introTime">00:00</span><span class="intro__total">/ 00:15</span></div>
+      <div class="intro__hud" aria-hidden="true">
+        <span class="intro__hearts"><i></i><i></i><i></i><i></i><i></i><i class="intro__heart--lost"></i><i class="is-half"></i><i class="is-empty"></i><i class="is-empty"></i><i class="is-empty"></i></span>
+      </div>
+      <span class="intro__hint">GENERANDO MUNDO · MODO SUPERVIVENCIA</span>
+    </footer>
+    <div class="intro__progress" role="progressbar" aria-label="Progreso de la intro" aria-valuemin="0" aria-valuemax="100" id="introProgress"><i id="introBar"></i></div>
+  </div>
+
+  <!-- ============ FONDO Y CAPAS ============ -->
+  <div class="bg-road" aria-hidden="true"></div>
+  <canvas class="bg-lines" id="bgLines" aria-hidden="true"></canvas>
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- ============ NAV ============ -->
+  <header class="nav" id="nav">
+    <div class="wrap nav__inner">
+      <a class="brand" href="#top" aria-label="Cicatriz Roja — inicio">
+        <span class="brand__mark" aria-hidden="true">
+          <img src="assets/logo.png" alt="" width="32" height="32" decoding="async">
+        </span>
+        <span class="brand__name">CICATRIZ <b>ROJA</b></span>
+      </a>
+      <nav class="nav__links" id="navLinks" aria-label="Secciones">
+        <a href="#inicio">Inicio</a>
+        <a href="video.html">Introducción</a>
+        <a href="Reglas.html">Reglas</a>
+        <a href="descargas.html">Descargas</a>
+        <a href="estadisticas.html">Estadísticas</a>
+      </nav>
+      <div class="nav__actions">
+        <a class="btn btn--red btn--small" href="#acceso">Entrar</a>
+        <button class="nav__burger" id="navBurger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="navLinks"><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="inicio">
+      <div class="wrap hero__inner">
+        <div class="hero__copy">
+          <p class="eyebrow reveal"><i></i> Comunidad privada · Solo por invitación</p>
+          <h1 class="hero__title">
+            <span class="hero__title-row reveal" style="--d:.05s">CICATRIZ</span>
+            <span class="hero__title-row hero__title-row--red reveal" style="--d:.16s">ROJA</span>
+          </h1>
+          <p class="hero__lead reveal" style="--d:.26s">Un servidor hecho por la comunidad. Canales con identidad, noches que valen la pena y mucha diversión, <strong>acá no entrás por curiosidad: entrás porque te invitaron.</strong></p>
+          <div class="hero__actions reveal" style="--d:.36s">
+            <a class="btn btn--red btn--big" href="https://discord.gg/phx9CWcKx" data-invite-link target="_blank" rel="noopener">Ingresar al Discord oficial <span aria-hidden="true">→</span></a>
+            <a class="btn btn--ghost btn--big" href="video.html">Ver intro <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </div>
+      <div class="wrap hero__meta reveal" style="--d:.55s">
+        <span>CR–001 / INVITACIÓN OFICIAL</span>
+        <a class="hero__scroll" href="#servidor"><i></i> Deslizá para ver el servidor</a>
+      </div>
+    </section>
+
+    <!-- ============ MARQUESINA ============ -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <div class="marquee__group">
+          <span>CICATRIZ ROJA</span><i>✦</i><span class="is-outline">ENTRÁ POR INVITACIÓN</span><i>✦</i><span>DEJÁ TU MARCA</span><i>✦</i>
+        </div>
+        <div class="marquee__group">
+          <span>CICATRIZ ROJA</span><i>✦</i><span class="is-outline">ENTRÁ POR INVITACIÓN</span><i>✦</i><span>DEJÁ TU MARCA</span><i>✦</i>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ EL SERVIDOR ============ -->
+    <section class="section" id="servidor">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div>
+            <p class="section-label"><span>(01)</span> El servidor</p>
+            <h2 class="section-title">Un servidor con <em>carácter</em>,<br>no un servidor más del montón.</h2>
+          </div>
+        </div>
+
+        <div class="bento">
+          <article class="card card--big reveal" style="--d:.05s">
+            <span class="card__num" aria-hidden="true">01</span>
+            <p class="card__tag"><span>01</span> La casa</p>
+            <h3>No es un grupo más. Es un lugar donde importa quién entra.</h3>
+            <p class="card__text">Cicatriz Roja es una comunidad privada de gente que comparte gustos, se ayuda y arma plan todos los días. Sin ruido, sin relleno, sin gente de paso.</p>
+            <div class="signal" aria-hidden="true"></div>
+          </article>
+
+          <article class="card card--wide reveal" style="--d:.12s">
+            <span class="card__num" aria-hidden="true">02</span>
+            <p class="card__tag"><span>02</span> Identidad</p>
+            <h3>Canales con nombre y propósito.</h3>
+            <p class="card__text">Espacios por tema, roles claros y nada de caos. Encontrás tu lugar en los primeros minutos, no en la tercera semana.</p>
+            <div class="chips" aria-hidden="true"><span>#reglas</span><span>#importante</span><span>#mensajes</span><span>#sugerencias</span><span>#multimedia</span><span>#canales de voz</span></div>
+          </article>
+
+          <article class="card reveal" style="--d:.19s">
+            <span class="card__num" aria-hidden="true">03</span>
+            <p class="card__tag"><span>03</span> Moderación</p>
+            <h3>Reglas claras, cero drama.</h3>
+            <p class="card__text">Moderación presente y criterio firme. Se cuida la buena onda.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ EXPERIENCIA ============ -->
+    <section class="experience" id="experiencia">
+      <div class="wrap experience__inner">
+        <p class="section-label section-label--center reveal"><span>(02)</span> La experiencia</p>
+        <h2 class="statement reveal" style="--d:.05s">
+          <span class="statement__row statement__row--ghost">No entrás por curiosidad.</span>
+          <span class="statement__row statement__row--red">Entrás porque te invitaron.</span>
+        </h2>
+        <p class="statement__sub reveal" style="--d:.15s">Cicatriz Roja no se llena de gente: se elige.</p>
+        <div class="statement__pillars reveal" style="--d:.22s">
+          <span>Comunidad real</span><span>Cero ruido</span><span>Con identidad</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ACCESO ============ -->
+    <section class="section section--access" id="acceso">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div style="text-align:center;width:100%">
+            <h2 class="section-title">Importante</h2>
+          </div>
+        </div>
+
+        <div class="steps">
+          <article class="step reveal" style="--d:.05s">
+            <span class="step__num" aria-hidden="true">01</span>
+            <span class="step__bar" aria-hidden="true"></span>
+            <h3>Copiá la invitación</h3>
+            <p>Tocá el botón de copiar. El enlace queda listo en tu portapapeles.</p>
+          </article>
+          <article class="step reveal" style="--d:.12s">
+            <span class="step__num" aria-hidden="true">02</span>
+            <span class="step__bar" aria-hidden="true"></span>
+            <h3>Guía de supervivencia</h3>
+            <p>Conocé las metas, visualizá tu skin en 3D y registrá tu clan.</p>
+            <a class="btn btn--ghost btn--small" href="Reglas.html">Ver guía <span aria-hidden="true">→</span></a>
+          </article>
+          <article class="step reveal" style="--d:.19s">
+            <span class="step__num" aria-hidden="true">03</span>
+            <span class="step__bar" aria-hidden="true"></span>
+            <h3>Descargas</h3>
+            <p>Recursos, mods y archivos del servidor.</p>
+            <a class="btn btn--ghost btn--small" href="descargas.html">Ir a descargas <span aria-hidden="true">→</span></a>
+          </article>
+        </div>
+
+        <div class="cta reveal">
+          <p class="cta__label"><span>Última parada</span></p>
+          <h2 class="cta__title">¿ENTRÁS O TE QUEDÁS <span>MIRANDO</span>?</h2>
+          <p class="cta__text">La invitación está abierta y el servidor también. Las ganas las ponés vos.</p>
+          <div class="cta__actions">
+            <a class="btn btn--red btn--big" href="https://discord.gg/phx9CWcKx" data-invite-link target="_blank" rel="noopener">Unirme al servidor <span aria-hidden="true">→</span></a>
+            <button class="btn btn--ghost btn--big" type="button" data-copy-invite><span class="btn__label">Copiar invitación</span></button>
+          </div>
+          <p class="cta__note">Al entrar aceptás las reglas de la casa.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PRÓXIMO EVENTO (solo aparece si config.js tiene fecha) ============ -->
+    <section class="event-strip" id="eventStrip" hidden aria-label="Próximo evento">
+      <div class="wrap">
+        <div class="event-strip__inner">
+          <div>
+            <p class="event-strip__label"><i aria-hidden="true"></i> Próximo evento</p>
+            <h2 class="event-strip__name" id="eventName"></h2>
+          </div>
+          <div class="event-strip__count" id="eventCount" aria-live="off">
+            <div><b data-cd="d">00</b><span>días</span></div>
+            <div><b data-cd="h">00</b><span>horas</span></div>
+            <div><b data-cd="m">00</b><span>min</span></div>
+            <div><b data-cd="s">00</b><span>seg</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ INSCRIPCIÓN ============ -->
+    <section class="section section--tight" id="inscripcion">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div>
+            <p class="section-label"><span>(04)</span> Inscripción</p>
+            <h2 class="section-title">Tu lugar en el <em>ranking</em>.</h2>
+          </div>
+          <p class="section-lead">Registrá tu nick de Minecraft, elegí tu rol y quedá en la tabla de sobrevivientes. Con ese nick también se carga tu skin en la guía de supervivencia.</p>
+        </div>
+
+        <div class="signup-layout">
+          <article class="card signup-info reveal" style="--d:.05s">
+            <span class="card__num" aria-hidden="true">04</span>
+            <p class="card__tag"><span>(04)</span> Ficha de superviviente</p>
+            <h3>Qué queda registrado</h3>
+            <ul class="signup-info__list">
+              <li><b>Tu nick</b> en el ranking de sobrevivientes.</li>
+              <li><b>Tu rol</b> para que el equipo sepa cómo jugás.</li>
+              <li><b>Tu skin 3D</b> en la página de reglas.</li>
+            </ul>
+            <p class="signup-info__note">¿Todavía no entraste al Discord? Primero copiá la invitación y unite. Después volvés a completar tu ficha.</p>
+            <a class="btn btn--ghost btn--small signup-info__btn" href="Reglas.html#metas">Ver cómo se ve tu skin <span aria-hidden="true">→</span></a>
+          </article>
+
+          <article class="card signup-card reveal" style="--d:.12s" id="signupCard">
+            <span class="card__num" aria-hidden="true">05</span>
+            <p class="card__tag"><span>📝</span> Inscripción al ranking</p>
+            <h3>Registrá tu nick</h3>
+
+            <div class="signup-done" id="signupDone" hidden>
+              <p class="signup-done__label">Ficha guardada en este dispositivo</p>
+              <p class="signup-done__nick" id="signupDoneNick"></p>
+              <p class="signup-done__meta" id="signupDoneMeta"></p>
+              <p class="signup-status" id="signupDoneStatus" role="status" aria-live="polite"></p>
+              <div class="signup-done__actions">
+                <a class="btn btn--red btn--small" href="Reglas.html#metas">Ver mi skin</a>
+                <a class="btn btn--ghost btn--small" href="estadisticas.html">Ver ranking</a>
+                <button class="btn btn--ghost btn--small" type="button" id="signupRetry" hidden>Reenviar</button>
+                <button class="btn btn--ghost btn--small" type="button" id="signupEdit">Editar datos</button>
+              </div>
+            </div>
+
+            <form class="signup-form" id="formInscripcion" novalidate>
+              <div class="signup-form__grid">
+                <div class="field">
+                  <label for="insNick">Nick de Minecraft *</label>
+                  <input type="text" id="insNick" name="nick" required minlength="3" maxlength="16" autocomplete="nickname" placeholder="Ej: Agustin_CR" aria-describedby="insNickHelp insFormStatus">
+                  <p class="field__hint" id="insNickHelp">De 3 a 16 caracteres: letras, números o guion bajo.</p>
+                  <p class="field__error" id="insNickError" hidden></p>
+                </div>
+                <div class="field">
+                  <label for="insRol">Rol o clase *</label>
+                  <input type="text" id="insRol" name="rol" required maxlength="24" list="insRoles" value="Superviviente" autocomplete="off">
+                  <datalist id="insRoles">
+                    <option value="Superviviente"></option>
+                    <option value="Constructor"></option>
+                    <option value="Explorador"></option>
+                    <option value="Recolector"></option>
+                    <option value="Médico"></option>
+                    <option value="Combatiente"></option>
+                  </datalist>
+                  <p class="field__hint">Podés escribir otro si el tuyo no está en la lista.</p>
+                  <p class="field__error" id="insRolError" hidden></p>
+                </div>
+                <div class="field">
+                  <label for="insDiscord">Usuario de Discord (opcional)</label>
+                  <input type="text" id="insDiscord" name="discord" maxlength="40" autocomplete="off" placeholder="Ej: tu_usuario">
+                  <p class="field__error" id="insDiscordError" hidden></p>
+                </div>
+              </div>
+              <div class="hp-field" aria-hidden="true">
+                <label for="insWebsite">No completar este campo</label>
+                <input type="text" id="insWebsite" name="website" tabindex="-1" autocomplete="off">
+              </div>
+              <div class="signup-form__foot">
+                <button class="btn btn--red btn--big" type="submit" id="btnInscribir">Registrar mi nick <span aria-hidden="true">→</span></button>
+                <p class="signup-form__note">Usamos estos datos solo para el ranking y tu skin. Si querés que los borren, pedilo en Discord.</p>
+              </div>
+              <p class="signup-status" id="insFormStatus" role="status" aria-live="polite"></p>
+            </form>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ CONFIRMACIÓN DE INSCRIPCIÓN ============ -->
+  <div class="confirm-modal" id="signupConfirm" role="dialog" aria-modal="true" aria-labelledby="signupConfirmTitle" hidden>
+    <div class="confirm-modal__content">
+      <p class="confirm-modal__tag">Confirmación</p>
+      <h3 class="confirm-modal__title" id="signupConfirmTitle">¿Estás seguro que este es tu usuario?</h3>
+      <ul class="confirm-modal__list" id="signupConfirmList"></ul>
+      <div class="confirm-modal__actions">
+        <button type="button" class="btn btn--ghost btn--small" id="signupConfirmCancel">Cancelar</button>
+        <button type="button" class="btn btn--red btn--small" id="signupConfirmOk">Confirmar</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <a class="brand" href="#top" aria-label="Cicatriz Roja — volver arriba">
+        <span class="brand__mark" aria-hidden="true">
+          <img src="assets/logo.png" alt="" width="32" height="32" decoding="async">
+        </span>
+        <span class="brand__name">CICATRIZ <b>ROJA</b></span>
+      </a>
+      <p class="footer__note">© 2026 Cicatriz Roja · Sitio de invitación. Hecho para invitar, no para llenar.</p>
+      <div class="footer__links">
+        <a class="footer__link" href="#inicio">Inicio</a>
+        <a class="footer__link" href="video.html">Introducción</a>
+        <a class="footer__link" href="Reglas.html">Reglas</a>
+        <a class="footer__link" href="descargas.html">Descargas</a>
+        <a class="footer__link" href="estadisticas.html">Estadísticas</a>
+        <a class="footer__link" href="#top">Volver arriba ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

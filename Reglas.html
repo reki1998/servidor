@@ -1,0 +1,836 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Cicatriz Roja — Reglas, Metas y Clanes</title>
+  <meta name="description" content="Conocé las metas de supervivencia en Cicatriz Roja, visualizá tu skin en 3D y registrá tu clan para el servidor.">
+  <meta name="theme-color" content="#050505">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Cicatriz Roja">
+  <meta property="og:title" content="Cicatriz Roja — Reglas, Metas y Clanes">
+  <meta property="og:description" content="Prepará tu estrategia, revisá las metas del páramo y armá tu clan en Cicatriz Roja.">
+  <meta property="og:image" content="assets/logo.png">
+  <meta property="og:image:width" content="1024">
+  <meta property="og:image:height" content="1024">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="assets/logo.png" type="image/png">
+  <link rel="apple-touch-icon" href="assets/logo.png">
+  <link rel="preload" href="assets/fonts/anton-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/fonts.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <a class="skip-link" href="#top">Saltar al contenido</a>
+
+  <!-- ============ FONDO Y CAPAS ============ -->
+  <div class="bg-road" aria-hidden="true"></div>
+  <canvas class="bg-lines" id="bgLines" aria-hidden="true"></canvas>
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- ============ NAV ============ -->
+  <header class="nav" id="nav">
+    <div class="wrap nav__inner">
+      <a class="brand" href="index.html" aria-label="Cicatriz Roja — inicio">
+        <span class="brand__mark" aria-hidden="true">
+          <img src="assets/logo.png" alt="" width="32" height="32" decoding="async">
+        </span>
+        <span class="brand__name">CICATRIZ <b>ROJA</b></span>
+      </a>
+      <nav class="nav__links" id="navLinks" aria-label="Secciones">
+        <a href="index.html">Inicio</a>
+        <a href="video.html">Introducción</a>
+        <a href="Reglas.html" class="is-active" aria-current="page">Reglas</a>
+        <a href="descargas.html">Descargas</a>
+        <a href="estadisticas.html">Estadísticas</a>
+      </nav>
+      <div class="nav__actions">
+        <a class="btn btn--red btn--small" href="https://discord.gg/phx9CWcKx" data-invite-link target="_blank" rel="noopener">Entrar</a>
+        <button class="nav__burger" id="navBurger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="navLinks"><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- ============ CABECERA DE PÁGINA ============ -->
+    <section class="page-head" aria-labelledby="mainTitle">
+      <div class="page-head__beams" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <div class="wrap page-head__inner">
+        <p class="eyebrow reveal"><i></i> Cicatriz Roja · Guía de supervivencia</p>
+        <h1 class="page-head__title reveal" id="mainTitle" style="--d:.06s"><span>Guía de</span><span class="is-red">Supervivencia</span></h1>
+        <p class="page-head__lead reveal" style="--d:.16s">Conocé las metas de supervivencia en Cicatriz Roja, visualizá tu skin en 3D y registrá tu clan para el servidor.</p>
+        <div class="page-head__meta reveal" style="--d:.24s">
+          <span><b>CR–001</b> / Guía de supervivencia</span>
+          <a class="hero__scroll" href="#metas"><i></i> Deslizá para ver las metas</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ METAS Y SUPERVIVIENTE ============ -->
+    <section class="section" id="metas">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div>
+            <p class="section-label"><span>(01)</span> Metas y objetivos</p>
+            <h2 class="section-title">Metas y <em>objetivos</em></h2>
+          </div>
+          <p class="section-lead">Para triunfar en este páramo infectado, deberás trazar una ruta clara:</p>
+        </div>
+
+        <div class="rules-layout">
+          <article class="card goals-card reveal" style="--d:.05s">
+            <span class="card__num" aria-hidden="true">01</span>
+            <p class="card__tag"><span>🎯</span> Metas y objetivos</p>
+            <ol class="goals">
+              <li class="goal">
+                <span class="goal__num" aria-hidden="true">01</span>
+                <div>
+                  <h3 class="goal__title">Establecer tu Refugio</h3>
+                  <p>Construye una base blindada, mejora la defensa y asegura tus pertenencias para evitar saqueos de otros sobrevivientes.</p>
+                </div>
+              </li>
+              <li class="goal">
+                <span class="goal__num" aria-hidden="true">02</span>
+                <div>
+                  <h3 class="goal__title">Equipamiento militar</h3>
+                  <p>Explora zonas peligrosas en busca de materiales raros y equipo avanzado para hacer frente a las amenazas más duras del servidor.</p>
+                </div>
+              </li>
+              <li class="goal">
+                <span class="goal__num" aria-hidden="true">03</span>
+                <div>
+                  <h3 class="goal__title">Forjar Alianzas</h3>
+                  <p>Ningún sobreviviente dura demasiado tiempo solo. Únete a otros jugadores, crea clanes y domina las zonas de recursos disputadas.</p>
+                </div>
+              </li>
+              <li class="goal">
+                <span class="goal__num" aria-hidden="true">04</span>
+                <div>
+                  <h3 class="goal__title">Dominar el Servidor</h3>
+                  <p>Consigue hacerte un nombre en la comunidad completando los Dungeons, matando jefes o incluso dominando otros clanes.</p>
+                </div>
+              </li>
+            </ol>
+          </article>
+
+          <aside class="card skin-card reveal" style="--d:.12s" aria-label="Tu superviviente">
+            <span class="card__num" aria-hidden="true">02</span>
+            <p class="card__tag"><span>👤</span> Tu personaje</p>
+            <h3>Tu Superviviente</h3>
+            <p class="skin-card__label">Personaje registrado:</p>
+            <p class="player-nick-display" id="displayNick">Cargando...</p>
+            <div class="skin-stage" id="skinStage">
+              <canvas id="skin_container" aria-label="Vista 3D de tu personaje"></canvas>
+              <div class="skin-fallback" id="skinFallback" hidden>No se pudo cargar el visor 3D.<br>Probá de nuevo más tarde.</div>
+            </div>
+            <p class="skin-card__tip">💡 Tip: Puedes arrastrar el cursor para rotar tu personaje.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ============ REGLAS ============ -->
+    <section class="section section--tight" id="reglas">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div>
+            <p class="section-label"><span>(03)</span> Reglas</p>
+            <h2 class="section-title">Reglas de <em>supervivencia</em></h2>
+          </div>
+          <p class="section-lead">14 reglas que se aplican desde el primer día. Leelas antes de entrar: acá se juega en serio, pero se juega limpio.</p>
+        </div>
+
+        <ol class="rules-grid">
+          <li class="rule reveal" style="--d:0s">
+            <span class="rule__num" aria-hidden="true">01</span>
+            <span class="rule__block" aria-hidden="true">🟫</span>
+            <div class="rule__text">
+              <h3>No hacer máquinas de lag.</h3>
+              <p>Prohibido construir granjas, redstone o mecanismos que generen demasiadas entidades o cálculos y rompan el rendimiento del servidor para todos.</p>
+            </div>
+          </li>
+          <li class="rule reveal" style="--d:.08s">
+            <span class="rule__num" aria-hidden="true">02</span>
+            <span class="rule__block" aria-hidden="true">🪵</span>
+            <div class="rule__text">
+              <h3>No dejar máquinas del Create encendidas sin supervisión.</h3>
+              <p>Los engranajes, cintas y contraptions de Create consumen muchos recursos del servidor; apagalos cuando no estés jugando o usando esa máquina.</p>
+            </div>
+          </li>
+          <li class="rule reveal" style="--d:0s">
+            <span class="rule__num" aria-hidden="true">03</span>
+            <span class="rule__block" aria-hidden="true">📦</span>
+            <div class="rule__text">
+              <h3>No usar launchers externos.</h3>
+              <p>Entrá siempre con el launcher y el modpack oficial del servidor. Otros launchers pueden romper la compatibilidad o esconder trampas.</p>
+            </div>
+          </li>
+          <li class="rule reveal" style="--d:.08s">
+            <span class="rule__num" aria-hidden="true">04</span>
+            <span class="rule__block" aria-hidden="true">⚔️</span>
+            <div class="rule__text">
+              <h3>No usar extensiones que impliquen ventaja contra los demás jugadores.</h3>
+              <p>Mods, macros o programas que den X-ray, autoclick, radar de jugadores u otra ventaja injusta están prohibidos y se banean sin aviso.</p>
+            </div>
+          </li>
+          <li class="rule reveal" style="--d:0s">
+            <span class="rule__num" aria-hidden="true">05</span>
+            <span class="rule__block" aria-hidden="true">🧱</span>
+            <div class="rule__text">
+              <h3>No aprovecharse de ningún bug.</h3>
+              <p>Si encontrás un error o glitch del modpack, reportalo al staff en vez de usarlo a tu favor. Explotarlo se considera trampa.</p>
+            </div>
+          </li>
+          <li class="rule reveal" style="--d:.08s">
+            <span class="rule__num" aria-hidden="true">06</span>
+            <span class="rule__block" aria-hidden="true">🛡️</span>
+            <div class="rule__text">
+              <h3>No raidear los primeros cuatro días.</h3>
+              <p>Durante los primeros cuatro días no se permite romper ni saquear bases ajenas, para que todos puedan asentarse tranquilos ante la guerra entre grupos.</p>
+            </div>
+          </li>
+          <li class="rule reveal" style="--d:0s">
+            <span class="rule__num" aria-hidden="true">07</span>
+            <span class="rule__block" aria-hidden="true">🗡️</span>
+            <div class="rule__text">
+              <h3>No matar a ningún jugador en la primera semana.</h3>
+              <p>La primera semana es PvE, no PvP: se pelea contra los zombies, no entre jugadores. Si matás a otro sobreviviente en ese período, vas a tener sanción (advertencia, pérdida de ítems o ban temporal según la gravedad).</p>
+            </div>
+          </li>
+          <li class="rule reveal" style="--d:.08s">
+            <span class="rule__num" aria-hidden="true">08</span>
+            <span class="rule__block" aria-hidden="true">🧊</span>
+            <div class="rule__text">
+              <h3>No entrar con multicuentas.</h3>
+              <p>Cada jugador participa con una sola cuenta. Usar una segunda cuenta para espiar, duplicar recursos o sacar cupos extra está prohibido.</p>
+            </div>
+          </li>
+          <li class="rule reveal" style="--d:0s">
+            <span class="rule__num" aria-hidden="true">09</span>
+            <span class="rule__block" aria-hidden="true">🔐</span>
+            <div class="rule__text">
+              <h3>No entrar a cuentas de otros usuarios.</h3>
+              <p>No accedas ni juegues desde la cuenta de otro sobreviviente sin su permiso, ni siquiera “para ayudar”.</p>
+            </div>
+          </li>
+          <li class="rule reveal" style="--d:.08s">
+            <span class="rule__num" aria-hidden="true">10</span>
+            <span class="rule__block" aria-hidden="true">🪨</span>
+            <div class="rule__text">
+              <h3>No bloquear puntos de aparición.</h3>
+              <p>Está prohibido modificar, encerrar o bloquear intencionalmente los lugares donde aparecen los jugadores.</p>
+            </div>
+          </li>
+          <li class="rule reveal" style="--d:0s">
+            <span class="rule__num" aria-hidden="true">11</span>
+            <span class="rule__block" aria-hidden="true">🎭</span>
+            <div class="rule__text">
+              <h3>No hacerse pasar por miembros del staff.</h3>
+              <p>Está prohibido suplantar la identidad de administradores o moderadores para engañar, amenazar o perjudicar a otros jugadores.</p>
+            </div>
+          </li>
+          <li class="rule reveal" style="--d:.08s">
+            <span class="rule__num" aria-hidden="true">12</span>
+            <span class="rule__block" aria-hidden="true">🎁</span>
+            <div class="rule__text">
+              <h3>No abusar de los sistemas de recompensas.</h3>
+              <p>Está prohibido repetir o forzar misiones, eventos o canjes para obtener beneficios de manera no prevista.</p>
+            </div>
+          </li>
+          <li class="rule reveal" style="--d:0s">
+            <span class="rule__num" aria-hidden="true">13</span>
+            <span class="rule__block" aria-hidden="true">🚧</span>
+            <div class="rule__text">
+              <h3>No construir dentro de zonas reservadas.</h3>
+              <p>Las zonas destinadas a eventos, estructuras administrativas, puntos de interés o futuras actividades deben permanecer libres de construcciones no autorizadas.</p>
+            </div>
+          </li>
+          <li class="rule reveal" style="--d:.08s">
+            <span class="rule__num" aria-hidden="true">14</span>
+            <span class="rule__block" aria-hidden="true">⛓️</span>
+            <div class="rule__text">
+              <h3>No evadir las sanciones.</h3>
+              <p>Está prohibido utilizar cualquier medio para evitar, eludir o incumplir una sanción administrativa impuesta por el staff.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ REGISTRO DE CLAN ============ -->
+    <section class="section section--tight" id="clan">
+      <div class="wrap">
+        <article class="card clan-card reveal" id="clanCard">
+          <span class="card__num" aria-hidden="true">04</span>
+          <p class="card__tag"><span>(04)</span> Registro de clan</p>
+          <h3>⚔️ Registro de Clan de Supervivientes</h3>
+          <p class="clan-card__intro">¡Forma tu equipo para dominar el servidor! Ingresa el nombre de tu clan y añade a tus compañeros.</p>
+
+          <div class="clan-form" id="clanFormContainer">
+            <div class="field">
+              <label for="clanName">Nombre del clan</label>
+              <input type="text" id="clanName" placeholder="Nombre de tu Clan (ej: LosInfectados)" autocomplete="off" maxlength="40">
+            </div>
+            <div class="field">
+              <label for="memberName">Integrantes</label>
+              <div class="member-input-row">
+                <input type="text" id="memberName" placeholder="Nick del integrante (ej: Agustin)" autocomplete="off" maxlength="16">
+                <button type="button" class="btn btn--ghost btn--small" onclick="agregarIntegrante()">+ Añadir</button>
+              </div>
+            </div>
+            <p class="clan-form__hint">Integrantes agregados:</p>
+            <div class="members-list" id="membersList" aria-live="polite"></div>
+            <button type="button" id="btnGuardarClan" class="btn btn--red btn--big" onclick="guardarClanYAlternarTema()">Registrar Clan</button>
+          </div>
+
+          <div class="clan-display-box" id="clanDisplayBox">
+            <h4 id="savedClanTitle"></h4>
+            <p>Miembros confirmados:</p>
+            <div class="members-list" id="savedMembersList"></div>
+            <div class="clan-display-box__actions">
+              <button type="button" class="btn btn--ghost btn--small" onclick="editarClan()">✏️ Modificar Clan</button>
+              <button type="button" id="btnDisolverClan" class="btn btn--red btn--small" onclick="eliminarClan()">🗑️ Disolver Clan</button>
+            </div>
+          </div>
+
+          <p id="clanStatusMsg" class="clan-status-msg" role="status" aria-live="polite"></p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ CTA FINAL ============ -->
+    <section class="section section--tight" aria-label="Invitación al servidor">
+      <div class="wrap">
+        <div class="cta reveal">
+          <p class="cta__label"><span>Última parada</span></p>
+          <h2 class="cta__title">¿ENTRÁS O TE QUEDÁS <span>MIRANDO</span>?</h2>
+          <p class="cta__text">La invitación está abierta y el servidor también. Las ganas las ponés vos.</p>
+          <div class="cta__actions">
+            <a class="btn btn--red btn--big" href="https://discord.gg/phx9CWcKx" data-invite-link target="_blank" rel="noopener">Unirme al servidor <span aria-hidden="true">→</span></a>
+            <button class="btn btn--ghost btn--big" type="button" data-copy-invite><span class="btn__label">Copiar invitación</span></button>
+          </div>
+          <p class="cta__note">Al entrar aceptás las reglas de la casa.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <a class="brand" href="index.html" aria-label="Cicatriz Roja — inicio">
+        <span class="brand__mark" aria-hidden="true">
+          <img src="assets/logo.png" alt="" width="32" height="32" decoding="async">
+        </span>
+        <span class="brand__name">CICATRIZ <b>ROJA</b></span>
+      </a>
+      <p class="footer__note">© 2026 Cicatriz Roja · Servidor hardcore de supervivencia zombie.</p>
+      <div class="footer__links">
+        <a class="footer__link" href="index.html">Inicio</a>
+        <a class="footer__link" href="video.html">Introducción</a>
+        <a class="footer__link" href="Reglas.html">Reglas</a>
+        <a class="footer__link" href="descargas.html">Descargas</a>
+        <a class="footer__link" href="estadisticas.html">Estadísticas</a>
+        <a class="footer__link" href="#top">Volver arriba ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+  <script>
+    const CR_R = window.CR_CONFIG || {};
+    const RANKING_WEBHOOK_URL = CR_R.APPS_SCRIPT_URL || '';
+    const FORM_ENDPOINT_CFG = CR_R.FORM_ENDPOINT || '';
+
+    const MAX_INTEGRANTES = 10;
+    const CLAN_COOLDOWN_MS = 15000;
+
+    let skinViewerGlobal = null;
+    let skinPendiente = null;
+    let clanFondoActivo = false;
+    let listaIntegrantes = [];
+
+    window.addEventListener('DOMContentLoaded', function () {
+      const perfil = leerPerfilLocal();
+      const nickRegistrado = perfil && perfil.nick ? perfil.nick : '';
+      const nickDisplay = document.getElementById('displayNick');
+      const skinUser = nickRegistrado || 'Steve';
+
+      if (nickDisplay) {
+        if (nickRegistrado) {
+          nickDisplay.textContent = nickRegistrado;
+          nickDisplay.insertAdjacentHTML('afterend', '<p class="skin-card__account"><a href="index.html#inscripcion">Cambiar mi nick</a></p>');
+        } else {
+          nickDisplay.innerHTML = 'Steve <span class="nick-note">(sin registrar)</span>';
+          nickDisplay.insertAdjacentHTML('afterend', '<p class="skin-card__account"><a href="index.html#inscripcion">Registrá tu nick acá</a></p>');
+        }
+      }
+
+      skinPendiente = skinUser;
+      prepararVisorSkin();
+
+      const memberInput = document.getElementById('memberName');
+      if (memberInput) {
+        memberInput.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            agregarIntegrante();
+          }
+        });
+      }
+
+      const tieneClanGuardado = cargarClanGuardado();
+      aplicarEstadoClan(tieneClanGuardado);
+    });
+
+    function leerPerfilLocal() {
+      try {
+        const raw = localStorage.getItem('cr_perfil');
+        if (raw) {
+          const p = JSON.parse(raw);
+          if (p && p.nick) return p;
+        }
+      } catch (e) { /* sin storage */ }
+      try {
+        const nick = localStorage.getItem('survive_nick_registrado');
+        if (nick) return { nick: nick };
+      } catch (e) { /* sin storage */ }
+      return null;
+    }
+
+    /* ---------- Visor 3D: la librería se descarga solo cuando hace falta ---------- */
+    function prepararVisorSkin() {
+      const skinStage = document.getElementById('skinStage');
+      if (!skinStage) return;
+      if ('IntersectionObserver' in window) {
+        const obs = new IntersectionObserver(function (entries, o) {
+          entries.forEach(function (en) {
+            if (en.isIntersecting) {
+              o.disconnect();
+              iniciarVisorSkin();
+            }
+          });
+        }, { rootMargin: '250px 0px' });
+        obs.observe(skinStage);
+      } else {
+        iniciarVisorSkin();
+      }
+    }
+
+    function cargarLibreriaSkin() {
+      return new Promise(function (resolve, reject) {
+        if (typeof skinview3d !== 'undefined') { resolve(); return; }
+        const previo = document.getElementById('skinview3dScript');
+        if (previo) {
+          if (typeof skinview3d !== 'undefined') { resolve(); return; }
+          previo.addEventListener('load', function () { resolve(); });
+          previo.addEventListener('error', function () { reject(new Error('skinview3d')); });
+          return;
+        }
+        const s = document.createElement('script');
+        s.id = 'skinview3dScript';
+        s.src = 'assets/vendor/skinview3d.bundle.js';
+        s.async = true;
+        s.onload = function () { resolve(); };
+        s.onerror = function () { reject(new Error('skinview3d')); };
+        document.head.appendChild(s);
+      });
+    }
+
+    function iniciarVisorSkin() {
+      cargarLibreriaSkin().then(function () {
+        crearVisorSkin(skinPendiente || 'Steve');
+      }).catch(function () {
+        mostrarSkinFallback();
+      });
+    }
+
+    function crearVisorSkin(skinUser) {
+      const skinCanvas = document.getElementById('skin_container');
+      if (!skinCanvas || typeof skinview3d === 'undefined') {
+        mostrarSkinFallback();
+        return;
+      }
+      try {
+        skinViewerGlobal = new skinview3d.SkinViewer({
+          canvas: skinCanvas,
+          width: 300,
+          height: 330,
+          skin: 'https://crafthead.net/skin/' + encodeURIComponent(skinUser)
+        });
+        skinViewerGlobal.fov = 50;
+        skinViewerGlobal.zoom = 0.8;
+        skinViewerGlobal.animation = new skinview3d.WalkingAnimation();
+        skinViewerGlobal.animation.speed = clanFondoActivo ? 2.0 : 0.8;
+      } catch (err) {
+        mostrarSkinFallback();
+      }
+    }
+
+    function mostrarSkinFallback() {
+      const skinStage = document.getElementById('skinStage');
+      const skinFallback = document.getElementById('skinFallback');
+      if (skinStage) skinStage.classList.add('is-error');
+      if (skinFallback) skinFallback.hidden = false;
+    }
+
+    /* ---------- Tema del clan ---------- */
+    function aplicarEstadoClan(activo) {
+      clanFondoActivo = Boolean(activo);
+      const body = document.body;
+      const mainTitle = document.getElementById('mainTitle');
+
+      if (clanFondoActivo) {
+        body.classList.add('clan-theme-active');
+        if (mainTitle) mainTitle.innerHTML = '<span>¡Suerte</span><span class="is-red">superviviente!</span>';
+        if (skinViewerGlobal && skinViewerGlobal.animation) {
+          skinViewerGlobal.animation.speed = 2.0;
+        }
+      } else {
+        body.classList.remove('clan-theme-active');
+        if (mainTitle) mainTitle.innerHTML = '<span>Guía de</span><span class="is-red">Supervivencia</span>';
+        if (skinViewerGlobal && skinViewerGlobal.animation) {
+          skinViewerGlobal.animation.speed = 0.8;
+        }
+      }
+    }
+
+    /* ---------- Integrantes ---------- */
+    function agregarIntegrante() {
+      const input = document.getElementById('memberName');
+      if (!input) return;
+      const nombre = input.value.trim();
+      if (nombre === '') {
+        showToast('Escribí el nick de un integrante para añadirlo.');
+        input.focus();
+        return;
+      }
+      if (!/^[A-Za-z0-9_]{3,16}$/.test(nombre)) {
+        showToast('Nick inválido: usá de 3 a 16 caracteres, sin espacios.');
+        input.focus();
+        return;
+      }
+      if (listaIntegrantes.length >= MAX_INTEGRANTES) {
+        showToast('Un clan puede tener hasta ' + MAX_INTEGRANTES + ' integrantes.');
+        return;
+      }
+
+      const yaExiste = listaIntegrantes.some(function (m) {
+        return m.toLowerCase() === nombre.toLowerCase();
+      });
+      if (yaExiste) {
+        showToast('Ese integrante ya fue añadido a la lista.');
+        return;
+      }
+
+      listaIntegrantes.push(nombre);
+      input.value = '';
+      input.focus();
+      renderizarIntegrantes();
+    }
+
+    function eliminarIntegrante(index) {
+      listaIntegrantes.splice(index, 1);
+      renderizarIntegrantes();
+    }
+
+    function renderizarIntegrantes() {
+      const container = document.getElementById('membersList');
+      if (!container) return;
+      container.textContent = '';
+
+      listaIntegrantes.forEach(function (miembro, index) {
+        const chip = document.createElement('div');
+        chip.className = 'member-chip';
+        chip.appendChild(document.createTextNode(miembro + ' '));
+
+        const x = document.createElement('button');
+        x.type = 'button';
+        x.className = 'remove-member-btn';
+        x.textContent = '✕';
+        x.title = 'Quitar integrante';
+        x.setAttribute('aria-label', 'Quitar a ' + miembro);
+        x.addEventListener('click', function () { eliminarIntegrante(index); });
+
+        chip.appendChild(x);
+        container.appendChild(chip);
+      });
+    }
+
+    /* ---------- Guardar clan ---------- */
+    async function guardarClanYAlternarTema() {
+      const clanInput = document.getElementById('clanName');
+      const clanName = clanInput ? clanInput.value.trim() : '';
+      const btnGuardar = document.getElementById('btnGuardarClan');
+      const statusMsg = document.getElementById('clanStatusMsg');
+
+      if (clanName.length < 3) {
+        showToast('El nombre del clan debe tener al menos 3 caracteres.');
+        if (clanInput) clanInput.focus();
+        return;
+      }
+      if (clanName.length > 40) {
+        showToast('El nombre del clan puede tener hasta 40 caracteres.');
+        if (clanInput) clanInput.focus();
+        return;
+      }
+      if (listaIntegrantes.length === 0) {
+        showToast('Agrega al menos a un integrante a tu clan.');
+        return;
+      }
+
+      const ahora = Date.now();
+      let ultimoEnvio = 0;
+      try { ultimoEnvio = Number(localStorage.getItem('cr_clan_ts') || 0); } catch (e) { ultimoEnvio = 0; }
+      if (ahora - ultimoEnvio < CLAN_COOLDOWN_MS) {
+        showToast('Esperá unos segundos antes de reenviar el clan.');
+        return;
+      }
+
+      const datosClan = {
+        nombre: clanName,
+        integrantes: listaIntegrantes.slice()
+      };
+
+      localStorage.setItem('survive_clan_registrado', JSON.stringify(datosClan));
+      localStorage.removeItem('survive_clan_editando');
+      try {
+        const perfilRaw = localStorage.getItem('cr_perfil');
+        if (perfilRaw) {
+          const perfil = JSON.parse(perfilRaw);
+          if (perfil && perfil.nick) {
+            perfil.clan = clanName;
+            localStorage.setItem('cr_perfil', JSON.stringify(perfil));
+          }
+        }
+      } catch (e) { /* sin storage */ }
+      cargarClanGuardado();
+      aplicarEstadoClan(true);
+
+      if (btnGuardar) {
+        btnGuardar.disabled = true;
+        btnGuardar.innerText = 'Enviando...';
+      }
+      if (statusMsg) {
+        statusMsg.className = 'clan-status-msg';
+        statusMsg.innerText = 'Enviando registro del clan…';
+      }
+      try { localStorage.setItem('cr_clan_ts', String(ahora)); } catch (e) { /* sin storage */ }
+
+      const endpoint = String(FORM_ENDPOINT_CFG || '').trim();
+      let enviadoFormspreeOk = false;
+
+      if (endpoint && !endpoint.includes('TU_ID_AQUI')) {
+        try {
+          const res = await fetchConTiempo(endpoint, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Accept': 'application/json'
+            },
+            body: JSON.stringify({
+              tipo: 'registro_clan',
+              clan: clanName,
+              integrantes: listaIntegrantes.join(', ')
+            })
+          }, 10000);
+          enviadoFormspreeOk = res.ok;
+        } catch (e) {
+          enviadoFormspreeOk = false;
+        }
+      }
+
+      let enviadoRankingOk = false;
+
+      if (RANKING_WEBHOOK_URL) {
+        try {
+          const resScript = await fetchConTiempo(RANKING_WEBHOOK_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({
+              tipo: 'registro_clan',
+              clan: clanName,
+              integrantes: listaIntegrantes
+            })
+          }, 12000);
+          const dataScript = await resScript.json().catch(function () { return null; });
+          enviadoRankingOk = Boolean(dataScript && dataScript.ok);
+        } catch (errRanking) {
+          console.error('Error fetch clan ranking:', errRanking);
+          enviadoRankingOk = false;
+        }
+      }
+
+      if (statusMsg) {
+        if (enviadoRankingOk || enviadoFormspreeOk) {
+          statusMsg.className = 'clan-status-msg is-ok';
+          statusMsg.innerText = '✅ Clan registrado y sincronizado en el ranking.';
+        } else if (!RANKING_WEBHOOK_URL && !endpoint) {
+          statusMsg.className = 'clan-status-msg is-warn';
+          statusMsg.innerText = '⚠️ El clan quedó guardado en este dispositivo, pero falta configurar la planilla del ranking.';
+        } else {
+          statusMsg.className = 'clan-status-msg is-warn';
+          statusMsg.innerText = '⚠️ El clan quedó guardado en este dispositivo, pero no pudimos enviarlo. Probá de nuevo en unos segundos o avisale al admin por Discord.';
+        }
+      }
+
+      if (btnGuardar) {
+        btnGuardar.disabled = false;
+        btnGuardar.innerText = 'Registrar Clan';
+      }
+    }
+
+    function cargarClanGuardado() {
+      const clanGuardado = localStorage.getItem('survive_clan_registrado');
+      if (!clanGuardado) return false;
+
+      try {
+        const clan = JSON.parse(clanGuardado);
+        if (!clan || !clan.nombre) return false;
+
+        document.getElementById('clanFormContainer').style.display = 'none';
+        document.getElementById('clanDisplayBox').style.display = 'block';
+        document.getElementById('savedClanTitle').innerText = '🛡️ Clan: ' + clan.nombre;
+
+        const membersContainer = document.getElementById('savedMembersList');
+        membersContainer.textContent = '';
+        (clan.integrantes || []).forEach(function (m) {
+          const chip = document.createElement('div');
+          chip.className = 'member-chip';
+          chip.textContent = '👤 ' + m;
+          membersContainer.appendChild(chip);
+        });
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function editarClan() {
+      const clanGuardado = localStorage.getItem('survive_clan_registrado');
+      if (clanGuardado) {
+        try {
+          const clan = JSON.parse(clanGuardado);
+          document.getElementById('clanName').value = clan.nombre || '';
+          listaIntegrantes = Array.isArray(clan.integrantes) ? clan.integrantes.slice() : [];
+          localStorage.setItem('survive_clan_editando', clan.nombre || '');
+          renderizarIntegrantes();
+        } catch (e) { /* clan inválido */ }
+      }
+
+      const statusMsg = document.getElementById('clanStatusMsg');
+      if (statusMsg) statusMsg.innerText = '';
+
+      const formContainer = document.getElementById('clanFormContainer');
+      const displayBox = document.getElementById('clanDisplayBox');
+      if (formContainer) {
+        formContainer.style.display = 'flex';
+        formContainer.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+      if (displayBox) displayBox.style.display = 'none';
+      const clanInput = document.getElementById('clanName');
+      if (clanInput) clanInput.focus({ preventScroll: true });
+    }
+
+    async function eliminarClan() {
+      if (!confirm('¿Estás seguro de que deseas disolver tu clan? Todos los miembros quedarán sin clan.')) {
+        return;
+      }
+
+      const clanGuardadoRaw = localStorage.getItem('survive_clan_registrado');
+      let clanAnterior = null;
+      if (clanGuardadoRaw) {
+        try {
+          clanAnterior = JSON.parse(clanGuardadoRaw);
+        } catch (e) { /* clan inválido */ }
+      }
+
+      const nombreClanAEliminar = (clanAnterior && clanAnterior.nombre)
+        ? String(clanAnterior.nombre).trim()
+        : String(document.getElementById('clanName').value || '').trim();
+
+      const integrantesAEliminar = (clanAnterior && Array.isArray(clanAnterior.integrantes) && clanAnterior.integrantes.length > 0)
+        ? clanAnterior.integrantes
+        : listaIntegrantes.slice();
+
+      const btnDisolver = document.getElementById('btnDisolverClan');
+      const statusMsg = document.getElementById('clanStatusMsg');
+
+      if (btnDisolver) {
+        btnDisolver.disabled = true;
+        btnDisolver.innerText = 'Disolviendo...';
+      }
+
+      let borradoEnRankingOk = false;
+      if (RANKING_WEBHOOK_URL && (nombreClanAEliminar || integrantesAEliminar.length > 0)) {
+        try {
+          const resScript = await fetchConTiempo(RANKING_WEBHOOK_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({
+              tipo: 'disolver_clan',
+              clan: nombreClanAEliminar,
+              integrantes: integrantesAEliminar
+            })
+          }, 12000);
+          const dataScript = await resScript.json().catch(function () { return null; });
+          borradoEnRankingOk = Boolean(dataScript && dataScript.ok);
+        } catch (errDisolver) {
+          console.error('Error al disolver clan en ranking:', errDisolver);
+          borradoEnRankingOk = false;
+        }
+      }
+
+      localStorage.removeItem('survive_clan_registrado');
+      localStorage.removeItem('survive_clan_editando');
+      try {
+        const perfilRaw = localStorage.getItem('cr_perfil');
+        if (perfilRaw) {
+          const perfil = JSON.parse(perfilRaw);
+          if (perfil && perfil.nick) {
+            perfil.clan = '';
+            localStorage.setItem('cr_perfil', JSON.stringify(perfil));
+          }
+        }
+      } catch (e) { /* sin storage */ }
+      listaIntegrantes = [];
+
+      const clanInput = document.getElementById('clanName');
+      if (clanInput) clanInput.value = '';
+
+      renderizarIntegrantes();
+
+      const formContainer = document.getElementById('clanFormContainer');
+      const displayBox = document.getElementById('clanDisplayBox');
+      if (formContainer) formContainer.style.display = 'flex';
+      if (displayBox) displayBox.style.display = 'none';
+
+      aplicarEstadoClan(false);
+
+      if (statusMsg) {
+        if (borradoEnRankingOk) {
+          statusMsg.className = 'clan-status-msg is-ok';
+          statusMsg.innerText = '🗑️ Clan disuelto y eliminado del ranking. Ya podés crear o unirte a otro clan.';
+        } else {
+          statusMsg.className = 'clan-status-msg is-warn';
+          statusMsg.innerText = '⚠️ Clan borrado en este dispositivo, pero no se pudo confirmar el cambio en el ranking.';
+        }
+      }
+
+      if (btnDisolver) {
+        btnDisolver.disabled = false;
+        btnDisolver.innerText = '🗑️ Disolver Clan';
+      }
+      if (clanInput) clanInput.focus({ preventScroll: true });
+    }
+  </script>
+</body>
+</html>

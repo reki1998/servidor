@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Cicatriz Roja — Estado y Ranking</title>
+  <meta name="description" content="Consultá el ranking de sobrevivientes, roles y total de eliminaciones de zombies en Cicatriz Roja.">
+  <meta name="theme-color" content="#050505">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Cicatriz Roja">
+  <meta property="og:title" content="Cicatriz Roja — Estado y Ranking">
+  <meta property="og:description" content="Tabla de sobrevivientes y eliminaciones de zombies en Cicatriz Roja.">
+  <meta property="og:image" content="assets/logo.png">
+  <meta property="og:image:width" content="1024">
+  <meta property="og:image:height" content="1024">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="assets/logo.png" type="image/png">
+  <link rel="apple-touch-icon" href="assets/logo.png">
+  <link rel="preload" href="assets/fonts/anton-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/fonts.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <a class="skip-link" href="#top">Saltar al contenido</a>
+
+  <!-- ============ FONDO Y CAPAS ============ -->
+  <div class="bg-road" aria-hidden="true"></div>
+  <canvas class="bg-lines" id="bgLines" aria-hidden="true"></canvas>
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- ============ NAV ============ -->
+  <header class="nav" id="nav">
+    <div class="wrap nav__inner">
+      <a class="brand" href="index.html" aria-label="Cicatriz Roja — inicio">
+        <span class="brand__mark" aria-hidden="true">
+          <img src="assets/logo.png" alt="" width="32" height="32" decoding="async">
+        </span>
+        <span class="brand__name">CICATRIZ <b>ROJA</b></span>
+      </a>
+      <nav class="nav__links" id="navLinks" aria-label="Secciones">
+        <a href="index.html">Inicio</a>
+        <a href="video.html">Introducción</a>
+        <a href="Reglas.html">Reglas</a>
+        <a href="descargas.html">Descargas</a>
+        <a href="estadisticas.html" class="is-active" aria-current="page">Estadísticas</a>
+      </nav>
+      <div class="nav__actions">
+        <a class="btn btn--red btn--small" href="https://discord.gg/phx9CWcKx" data-invite-link target="_blank" rel="noopener">Entrar</a>
+        <button class="nav__burger" id="navBurger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="navLinks"><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- ============ CABECERA DE PÁGINA ============ -->
+    <section class="page-head" aria-labelledby="pageTitle">
+      <div class="page-head__beams" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <div class="wrap page-head__inner">
+        <p class="eyebrow reveal"><i></i> Cicatriz Roja · Estado del servidor</p>
+        <h1 class="page-head__title reveal" id="pageTitle" style="--d:.06s"><span>Estado &amp;</span><span class="is-red">Ranking</span></h1>
+        <p class="page-head__lead reveal" style="--d:.16s">Consultá el ranking de sobrevivientes, roles y total de eliminaciones de zombies en Cicatriz Roja.</p>
+        <div class="page-head__meta reveal" style="--d:.24s">
+          <span><b>CR–001</b> / Ranking oficial</span>
+          <a class="hero__scroll" href="#ranking"><i></i> Deslizá para ver el ranking</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ RANKING ============ -->
+    <section class="section" id="ranking">
+      <div class="wrap">
+        <div class="stats-strip reveal">
+          <div class="stat">
+            <p class="stat__label"><b>01</b> Sobrevivientes registrados</p>
+            <p class="stat__value" id="statPlayers">—</p>
+          </div>
+          <div class="stat">
+            <p class="stat__label"><b>02</b> Kills de zombies totales</p>
+            <p class="stat__value stat__value--red" id="statKills">0</p>
+          </div>
+          <div class="stat">
+            <p class="stat__label"><b>03</b> Líder del ranking</p>
+            <p class="stat__value stat__value--small" id="statLeader">—</p>
+          </div>
+        </div>
+
+        <article class="card ranking-card reveal" style="--d:.08s">
+          <div class="ranking-card__head">
+            <div>
+              <h3>🏆 Ranking de Sobrevivientes</h3>
+              <p>Jugadores registrados, su rol elegido y sus eliminaciones de zombies en el servidor.</p>
+            </div>
+            <div class="ranking-card__tools">
+              <span class="ranking-live" id="rankingLive"><i aria-hidden="true"></i> <span id="rankingLiveText">Cargando ranking…</span></span>
+              <button class="ranking-retry" id="rankingRetry" type="button" hidden>Reintentar</button>
+            </div>
+          </div>
+
+          <div class="ranking-table-wrap">
+            <table class="ranking-table">
+              <thead>
+                <tr>
+                  <th scope="col">Jugador</th>
+                  <th scope="col">Rol / Clase</th>
+                  <th scope="col">Discord</th>
+                  <th scope="col">Clan</th>
+                  <th scope="col">Kills</th>
+                </tr>
+              </thead>
+              <tbody id="rankingBody" aria-live="polite">
+                <tr class="rank-empty"><td colspan="5">Cargando ranking…</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <noscript><p class="noscript-note">Activá JavaScript para ver el ranking actualizado.</p></noscript>
+
+          <div class="total-kills-box">
+            <span class="total-kills-box__label">🧟 Total de kills de zombies en el servidor:</span>
+            <span class="total-kills-box__value" id="totalZombieKills">0</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ CTA FINAL ============ -->
+    <section class="section section--tight" aria-label="Invitación al servidor">
+      <div class="wrap">
+        <div class="cta reveal">
+          <p class="cta__label"><span>Última parada</span></p>
+          <h2 class="cta__title">¿ENTRÁS O TE QUEDÁS <span>MIRANDO</span>?</h2>
+          <p class="cta__text">La invitación está abierta y el servidor también. Las ganas las ponés vos.</p>
+          <div class="cta__actions">
+            <a class="btn btn--red btn--big" href="https://discord.gg/phx9CWcKx" data-invite-link target="_blank" rel="noopener">Unirme al servidor <span aria-hidden="true">→</span></a>
+            <button class="btn btn--ghost btn--big" type="button" data-copy-invite><span class="btn__label">Copiar invitación</span></button>
+          </div>
+          <p class="cta__note">Al entrar aceptás las reglas de la casa.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <a class="brand" href="index.html" aria-label="Cicatriz Roja — inicio">
+        <span class="brand__mark" aria-hidden="true">
+          <img src="assets/logo.png" alt="" width="32" height="32" decoding="async">
+        </span>
+        <span class="brand__name">CICATRIZ <b>ROJA</b></span>
+      </a>
+      <p class="footer__note">© 2026 Cicatriz Roja · Servidor hardcore de supervivencia zombie.</p>
+      <div class="footer__links">
+        <a class="footer__link" href="index.html">Inicio</a>
+        <a class="footer__link" href="video.html">Introducción</a>
+        <a class="footer__link" href="Reglas.html">Reglas</a>
+        <a class="footer__link" href="descargas.html">Descargas</a>
+        <a class="footer__link" href="estadisticas.html">Estadísticas</a>
+        <a class="footer__link" href="#top">Volver arriba ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+  <script>
+    const CR_E = window.CR_CONFIG || {};
+    const RANKING_WEBHOOK_URL = CR_E.APPS_SCRIPT_URL || '';
+    const RANKING_CACHE_KEY = 'cr_ranking_cache';
+    const RANKING_CACHE_MAX_AGE = 7 * 24 * 60 * 60 * 1000;
+
+    let ultimaActualizacion = 0;
+    let origenDatos = '';
+    let cargando = false;
+
+    window.addEventListener('DOMContentLoaded', function () {
+      const retry = document.getElementById('rankingRetry');
+      if (retry) retry.addEventListener('click', function () { cargarRanking(true); });
+      cargarRanking(false);
+      setInterval(actualizarEtiqueta, 60000);
+    });
+
+    function leerPerfilLocal() {
+      try {
+        const raw = localStorage.getItem('cr_perfil');
+        if (raw) {
+          const p = JSON.parse(raw);
+          if (p && p.nick) return p;
+        }
+      } catch (e) { /* sin storage */ }
+      try {
+        const nick = localStorage.getItem('survive_nick_registrado');
+        if (nick) return { nick: nick };
+      } catch (e) { /* sin storage */ }
+      return null;
+    }
+
+    function leerCache() {
+      try {
+        const raw = localStorage.getItem(RANKING_CACHE_KEY);
+        if (!raw) return null;
+        const obj = JSON.parse(raw);
+        if (!obj || !Array.isArray(obj.jugadores) || !obj.ts) return null;
+        if (Date.now() - obj.ts > RANKING_CACHE_MAX_AGE) return null;
+        return obj;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function guardarCache(jugadores) {
+      try {
+        localStorage.setItem(RANKING_CACHE_KEY, JSON.stringify({ ts: Date.now(), jugadores: jugadores }));
+      } catch (e) { /* sin storage */ }
+    }
+
+    function normalizarJugadores(data) {
+      const lista = Array.isArray(data)
+        ? data
+        : (data && Array.isArray(data.jugadores) ? data.jugadores : []);
+
+      return lista
+        .map(function (j) {
+          const k = Number(j.kills || 0);
+          return {
+            nick: String(j.nick || 'Desconocido'),
+            rol: String(j.rol || 'Superviviente'),
+            discord: String(j.discord || ''),
+            clan: String(j.clan || ''),
+            kills: Number.isFinite(k) && k > 0 ? Math.round(k) : 0
+          };
+        })
+        .sort(function (a, b) { return b.kills - a.kills; });
+    }
+
+    async function pedirAlScript() {
+      if (!RANKING_WEBHOOK_URL) throw new Error('sin planilla');
+      const res = await fetchConTiempo(RANKING_WEBHOOK_URL + '?t=' + Date.now(), { cache: 'no-store' }, 9000);
+      if (!res.ok) throw new Error('http ' + res.status);
+      const data = await res.json();
+      if (!data || !data.ok || !Array.isArray(data.jugadores)) throw new Error('formato inesperado');
+      return normalizarJugadores(data.jugadores);
+    }
+
+    async function pedirRespaldo() {
+      const res = await fetchConTiempo('ranking.json?t=' + Date.now(), { cache: 'no-store' }, 7000);
+      if (!res.ok) throw new Error('http ' + res.status);
+      const data = await res.json();
+      return normalizarJugadores(data);
+    }
+
+    function tiempoRelativo(ts) {
+      const seg = Math.max(0, Math.floor((Date.now() - ts) / 1000));
+      if (seg < 45) return 'recién';
+      const min = Math.floor(seg / 60);
+      if (min < 60) return 'hace ' + min + ' min';
+      const h = Math.floor(min / 60);
+      if (h < 24) return 'hace ' + h + ' h';
+      const d = Math.floor(h / 24);
+      return 'hace ' + d + (d === 1 ? ' día' : ' días');
+    }
+
+    function pintarEstado(origen, ts) {
+      const badge = document.getElementById('rankingLive');
+      const texto = document.getElementById('rankingLiveText');
+      const retry = document.getElementById('rankingRetry');
+      if (!badge || !texto) return;
+      badge.classList.remove('is-warn', 'is-off');
+      if (origen === 'live') {
+        texto.textContent = 'Datos en vivo · ' + tiempoRelativo(ts);
+        if (retry) retry.hidden = true;
+      } else if (origen === 'cache') {
+        badge.classList.add('is-warn');
+        texto.textContent = 'Última versión guardada · ' + tiempoRelativo(ts);
+        if (retry) retry.hidden = false;
+      } else if (origen === 'backup') {
+        badge.classList.add('is-warn');
+        texto.textContent = 'Versión de respaldo';
+        if (retry) retry.hidden = false;
+      } else if (origen === 'loading') {
+        texto.textContent = 'Actualizando ranking…';
+        if (retry) retry.hidden = true;
+      } else {
+        badge.classList.add('is-off');
+        texto.textContent = 'Sin conexión con el ranking';
+        if (retry) retry.hidden = false;
+      }
+    }
+
+    function actualizarEtiqueta() {
+      if (origenDatos && origenDatos !== 'loading') pintarEstado(origenDatos, ultimaActualizacion);
+    }
+
+    function animarNumero(el, valor) {
+      if (!el) return;
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const final = Number(valor) || 0;
+      if (reduce || final === 0) {
+        el.textContent = final;
+        return;
+      }
+      const duracion = 900;
+      const inicio = performance.now();
+      function paso(now) {
+        const p = Math.min(1, (now - inicio) / duracion);
+        const eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = Math.round(final * eased);
+        if (p < 1) requestAnimationFrame(paso);
+      }
+      requestAnimationFrame(paso);
+    }
+
+    function escaparHTML(texto) {
+      return String(texto || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function pintarJugadores(jugadores) {
+      const tbody = document.getElementById('rankingBody');
+      const totalKillsEl = document.getElementById('totalZombieKills');
+      const statPlayers = document.getElementById('statPlayers');
+      const statKills = document.getElementById('statKills');
+      const statLeader = document.getElementById('statLeader');
+      if (!tbody) return;
+
+      const totalKills = jugadores.reduce(function (acc, j) {
+        return acc + Number(j.kills || 0);
+      }, 0);
+
+      if (statPlayers) statPlayers.textContent = jugadores.length;
+      if (statLeader) statLeader.textContent = jugadores.length ? jugadores[0].nick : '—';
+      animarNumero(totalKillsEl, totalKills);
+      animarNumero(statKills, totalKills);
+
+      if (jugadores.length === 0) {
+        tbody.innerHTML = '<tr class="rank-empty"><td colspan="5">Todavía no hay sobrevivientes registrados. <a class="rank-inline-link" href="index.html#inscripcion">Inscribite acá</a>.</td></tr>';
+        return;
+      }
+
+      const perfil = leerPerfilLocal();
+      const miNick = perfil && perfil.nick ? String(perfil.nick).toLowerCase() : '';
+
+      tbody.innerHTML = jugadores.map(function (jugador, index) {
+        const pos = String(index + 1).padStart(2, '0');
+        const esYo = Boolean(miNick && String(jugador.nick).toLowerCase() === miNick);
+        const clases = [];
+        if (index === 0) clases.push('is-top');
+        if (esYo) clases.push('is-me');
+        return '<tr class="' + clases.join(' ') + '" style="--i:' + index + '">' +
+          '<td><span class="rank-pos">' + pos + '</span><span class="rank-player">' + escaparHTML(jugador.nick) + '</span>' + (esYo ? ' <span class="rank-you">VOS</span>' : '') + '</td>' +
+          '<td>' + escaparHTML(jugador.rol) + '</td>' +
+          '<td>' + (jugador.discord ? escaparHTML(jugador.discord) : '<span class="clan-empty">—</span>') + '</td>' +
+          '<td>' + (jugador.clan ? escaparHTML(jugador.clan) : '<span class="clan-empty">—</span>') + '</td>' +
+          '<td><span class="kills-value">' + Number(jugador.kills || 0) + '</span></td>' +
+        '</tr>';
+      }).join('');
+    }
+
+    async function cargarRanking(forzar) {
+      if (cargando) return;
+      const tbody = document.getElementById('rankingBody');
+      if (!tbody) return;
+      cargando = true;
+
+      if (forzar) {
+        origenDatos = 'loading';
+        pintarEstado('loading', 0);
+      } else {
+        const cache = leerCache();
+        if (cache) {
+          origenDatos = 'cache';
+          ultimaActualizacion = cache.ts;
+          pintarJugadores(cache.jugadores);
+          pintarEstado('cache', cache.ts);
+        }
+      }
+
+      /* 1) Intentamos la planilla en vivo */
+      try {
+        const jugadores = await pedirAlScript();
+        origenDatos = 'live';
+        ultimaActualizacion = Date.now();
+        guardarCache(jugadores);
+        pintarJugadores(jugadores);
+        pintarEstado('live', ultimaActualizacion);
+        cargando = false;
+        return;
+      } catch (e) { /* seguimos con el respaldo */ }
+
+      /* 2) Si falló, mostramos la última versión guardada en el navegador */
+      const cache = leerCache();
+      if (cache) {
+        origenDatos = 'cache';
+        ultimaActualizacion = cache.ts;
+        pintarJugadores(cache.jugadores);
+        pintarEstado('cache', cache.ts);
+        cargando = false;
+        return;
+      }
+
+      /* 3) Si no hay caché, probamos ranking.json (copia de respaldo del sitio) */
+      try {
+        const jugadores = await pedirRespaldo();
+        origenDatos = 'backup';
+        ultimaActualizacion = 0;
+        pintarJugadores(jugadores);
+        pintarEstado('backup', 0);
+        cargando = false;
+        return;
+      } catch (e) { /* sin datos */ }
+
+      /* 4) Nada respondió */
+      origenDatos = 'offline';
+      ultimaActualizacion = 0;
+      tbody.innerHTML = '<tr class="rank-empty"><td colspan="5">No pudimos actualizar el ranking. Revisá tu conexión y tocá «Reintentar».</td></tr>';
+      pintarEstado('offline', 0);
+      cargando = false;
+    }
+  </script>
+</body>
+</html>
