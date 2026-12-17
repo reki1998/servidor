@@ -11,15 +11,50 @@
   <meta property="og:site_name" content="Cicatriz Roja">
   <meta property="og:title" content="Cicatriz Roja — Tráiler y Evidencias">
   <meta property="og:description" content="Tráiler y registros visuales de Cicatriz Roja.">
-  <meta property="og:image" content="assets/logo.png">
+  <meta property="og:image" content="image.png">
   <meta property="og:image:width" content="1024">
   <meta property="og:image:height" content="1024">
   <meta name="twitter:card" content="summary">
-  <link rel="icon" href="assets/logo.png" type="image/png">
-  <link rel="apple-touch-icon" href="assets/logo.png">
+  <link rel="icon" href="image.png" type="image/png">
+  <link rel="apple-touch-icon" href="image.png">
   <link rel="preload" href="assets/fonts/anton-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/fonts.css">
   <link rel="stylesheet" href="styles.css">
+  <style id="smoke-anim-style">
+    /* Animación suave del humo en el fondo (fuego intacto) */
+    .bg-road svg .smoke-plume,
+    .bg-road svg [id*="smoke" i],
+    .bg-road svg [class*="smoke" i] {
+      transform-box: fill-box;
+      transform-origin: center bottom;
+      will-change: transform, opacity;
+      animation: crSmokeDrift 11s ease-in-out infinite;
+    }
+    .bg-road svg .smoke-plume--2 {
+      animation-duration: 13.5s;
+      animation-delay: -4s;
+    }
+    @keyframes crSmokeDrift {
+      0% { transform: translate3d(0, 6px, 0) scale(0.92); opacity: 0.25; }
+      45% { transform: translate3d(18px, -42px, 0) scale(1.12); opacity: 0.48; }
+      100% { transform: translate3d(34px, -96px, 0) scale(1.32); opacity: 0.08; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .bg-road svg .smoke-plume,
+      .bg-road svg [id*="smoke" i],
+      .bg-road svg [class*="smoke" i] {
+        animation: none;
+      }
+    }
+    .step-mid-wrap {
+      display: flex;
+      flex-direction: column;
+    }
+    .step-mid-wrap .step-above-title {
+      text-align: center;
+      margin-bottom: 14px;
+    }
+  </style>
 </head>
 <body>
 
@@ -36,7 +71,7 @@
     <div class="wrap nav__inner">
       <a class="brand" href="index.html" aria-label="Cicatriz Roja — inicio">
         <span class="brand__mark" aria-hidden="true">
-          <img src="assets/logo.png" alt="" width="32" height="32" decoding="async">
+          <img src="image.png" alt="" width="32" height="32" decoding="async">
         </span>
         <span class="brand__name">CICATRIZ <b>ROJA</b></span>
       </a>
@@ -112,7 +147,7 @@
             <article class="evidence-card">
               <span class="pin-head" aria-hidden="true"></span>
               <button type="button" class="evidence-photo-frame" data-lightbox="paisaje1.jpg" data-caption="Evidencia #01 — Paisaje 1 (paisaje1.jpg)" aria-label="Ampliar Evidencia #01: Paisaje 1">
-                <img src="paisaje1.jpg" alt="Paisaje 1" loading="lazy">
+                <img src="paisaje1.jpg" alt="Paisaje 1" loading="lazy" decoding="async">
               </button>
               <div class="evidence-meta">
                 <span class="evidence-code">Evidencia #01</span>
@@ -124,7 +159,7 @@
             <article class="evidence-card">
               <span class="pin-head" aria-hidden="true"></span>
               <button type="button" class="evidence-photo-frame" data-lightbox="paisaje2.jpg" data-caption="Evidencia #02 — Paisaje 2 (paisaje2.jpg)" aria-label="Ampliar Evidencia #02: Paisaje 2">
-                <img src="paisaje2.jpg" alt="Paisaje 2" loading="lazy">
+                <img src="paisaje2.jpg" alt="Paisaje 2" loading="lazy" decoding="async">
               </button>
               <div class="evidence-meta">
                 <span class="evidence-code">Evidencia #02</span>
@@ -136,7 +171,7 @@
             <article class="evidence-card">
               <span class="pin-head" aria-hidden="true"></span>
               <button type="button" class="evidence-photo-frame" data-lightbox="zombies1-jpg.jpg" data-caption="Evidencia #03 — Zombies (zombies1-jpg.jpg)" aria-label="Ampliar Evidencia #03: Amenaza Zombie">
-                <img src="zombies1-jpg.jpg" alt="Zombies 1" loading="lazy">
+                <img src="zombies1-jpg.jpg" alt="Zombies 1" loading="lazy" decoding="async">
               </button>
               <div class="evidence-meta">
                 <span class="evidence-code">Evidencia #03</span>
@@ -148,7 +183,7 @@
             <article class="evidence-card">
               <span class="pin-head" aria-hidden="true"></span>
               <button type="button" class="evidence-photo-frame" data-lightbox="16.jpg" data-caption="Evidencia #04 — Ruta y Vehículo (16.jpg)" aria-label="Ampliar Evidencia #04: Carretera y Vehículo">
-                <img src="16.jpg" alt="Evidencia 16" loading="lazy">
+                <img src="16.jpg" alt="Evidencia 16" loading="lazy" decoding="async">
               </button>
               <div class="evidence-meta">
                 <span class="evidence-code">Evidencia #04</span>
@@ -160,7 +195,7 @@
             <article class="evidence-card">
               <span class="pin-head" aria-hidden="true"></span>
               <button type="button" class="evidence-photo-frame" data-lightbox="1.jpg" data-caption="Evidencia #05 — Noria Abandonada (1.jpg)" aria-label="Ampliar Evidencia #05: Noria Abandonada I">
-                <img src="1.jpg" alt="Evidencia 1" loading="lazy">
+                <img src="1.jpg" alt="Evidencia 1" loading="lazy" decoding="async">
               </button>
               <div class="evidence-meta">
                 <span class="evidence-code">Evidencia #05</span>
@@ -172,7 +207,7 @@
             <article class="evidence-card">
               <span class="pin-head" aria-hidden="true"></span>
               <button type="button" class="evidence-photo-frame" data-lightbox="2.jpg" data-caption="Evidencia #06 — Perspectiva de Noria (2.jpg)" aria-label="Ampliar Evidencia #06: Noria Abandonada II">
-                <img src="2.jpg" alt="Evidencia 2" loading="lazy">
+                <img src="2.jpg" alt="Evidencia 2" loading="lazy" decoding="async">
               </button>
               <div class="evidence-meta">
                 <span class="evidence-code">Evidencia #06</span>
@@ -184,7 +219,7 @@
             <article class="evidence-card">
               <span class="pin-head" aria-hidden="true"></span>
               <button type="button" class="evidence-photo-frame" data-lightbox="3.jpg" data-caption="Evidencia #07 — Bosque y Barranco (3.jpg)" aria-label="Ampliar Evidencia #07: Bosque y Barranco">
-                <img src="3.jpg" alt="Evidencia 3" loading="lazy">
+                <img src="3.jpg" alt="Evidencia 3" loading="lazy" decoding="async">
               </button>
               <div class="evidence-meta">
                 <span class="evidence-code">Evidencia #07</span>
@@ -196,7 +231,7 @@
             <article class="evidence-card">
               <span class="pin-head" aria-hidden="true"></span>
               <button type="button" class="evidence-photo-frame" data-lightbox="4.jpg" data-caption="Evidencia #08 — Arboleda y Ladera (4.jpg)" aria-label="Ampliar Evidencia #08: Ladera Arbolada">
-                <img src="4.jpg" alt="Evidencia 4" loading="lazy">
+                <img src="4.jpg" alt="Evidencia 4" loading="lazy" decoding="async">
               </button>
               <div class="evidence-meta">
                 <span class="evidence-code">Evidencia #08</span>
@@ -208,7 +243,7 @@
             <article class="evidence-card">
               <span class="pin-head" aria-hidden="true"></span>
               <button type="button" class="evidence-photo-frame" data-lightbox="5.jpg" data-caption="Evidencia #09 — Sendero y Abedules (5.jpg)" aria-label="Ampliar Evidencia #09: Sendero y Abedules">
-                <img src="5.jpg" alt="Evidencia 5" loading="lazy">
+                <img src="5.jpg" alt="Evidencia 5" loading="lazy" decoding="async">
               </button>
               <div class="evidence-meta">
                 <span class="evidence-code">Evidencia #09</span>
@@ -220,7 +255,7 @@
             <article class="evidence-card">
               <span class="pin-head" aria-hidden="true"></span>
               <button type="button" class="evidence-photo-frame" data-lightbox="6.jpg" data-caption="Evidencia #10 — Muralla y Altura (6.jpg)" aria-label="Ampliar Evidencia #10: Muralla y Altura">
-                <img src="6.jpg" alt="Evidencia 6" loading="lazy">
+                <img src="6.jpg" alt="Evidencia 6" loading="lazy" decoding="async">
               </button>
               <div class="evidence-meta">
                 <span class="evidence-code">Evidencia #10</span>
@@ -232,7 +267,7 @@
             <article class="evidence-card">
               <span class="pin-head" aria-hidden="true"></span>
               <button type="button" class="evidence-photo-frame" data-lightbox="7.jpg" data-caption="Evidencia #11 — Interior en Ruinas (7.jpg)" aria-label="Ampliar Evidencia #11: Interior en Ruinas">
-                <img src="7.jpg" alt="Evidencia 7" loading="lazy">
+                <img src="7.jpg" alt="Evidencia 7" loading="lazy" decoding="async">
               </button>
               <div class="evidence-meta">
                 <span class="evidence-code">Evidencia #11</span>
@@ -244,7 +279,7 @@
             <article class="evidence-card">
               <span class="pin-head" aria-hidden="true"></span>
               <button type="button" class="evidence-photo-frame" data-lightbox="8.jpg" data-caption="Evidencia #12 — Presencia en Penumbra (8.jpg)" aria-label="Ampliar Evidencia #12: Presencia en Penumbra">
-                <img src="8.jpg" alt="Evidencia 8" loading="lazy">
+                <img src="8.jpg" alt="Evidencia 8" loading="lazy" decoding="async">
               </button>
               <div class="evidence-meta">
                 <span class="evidence-code">Evidencia #12</span>
@@ -256,7 +291,7 @@
             <article class="evidence-card">
               <span class="pin-head" aria-hidden="true"></span>
               <button type="button" class="evidence-photo-frame" data-lightbox="9.jpg" data-caption="Evidencia #13 — Criatura Subterránea (9.jpg)" aria-label="Ampliar Evidencia #13: Criatura Subterránea">
-                <img src="9.jpg" alt="Evidencia 9" loading="lazy">
+                <img src="9.jpg" alt="Evidencia 9" loading="lazy" decoding="async">
               </button>
               <div class="evidence-meta">
                 <span class="evidence-code">Evidencia #13</span>
@@ -303,7 +338,7 @@
     <div class="wrap footer__inner">
       <a class="brand" href="index.html" aria-label="Cicatriz Roja — inicio">
         <span class="brand__mark" aria-hidden="true">
-          <img src="assets/logo.png" alt="" width="32" height="32" decoding="async">
+          <img src="image.png" alt="" width="32" height="32" decoding="async">
         </span>
         <span class="brand__name">CICATRIZ <b>ROJA</b></span>
       </a>
