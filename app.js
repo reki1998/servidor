@@ -599,6 +599,31 @@ if (glow && canHover && !reduceMotion) {
 })();
 
 /* ---------- Botones de la intro y arranque ---------- */
+function forzarIntro15s() {
+  if (!intro) return;
+  try { sessionStorage.removeItem('cr_intro_seen'); } catch (e) { /* sin storage */ }
+  startIntro();
+}
+
+document.querySelectorAll('[data-ver-intro]').forEach(function (el) {
+  el.addEventListener('click', function (e) {
+    const href = (el.getAttribute('href') || '').trim();
+    if (!href) return;
+    if (intro && (href === '#intro' || href.indexOf('#intro') === 0 || href.indexOf('index.html') === 0)) {
+      e.preventDefault();
+      forzarIntro15s();
+    }
+  });
+});
+
+(function prepararParametroIntro() {
+  if (!intro) return;
+  const params = new URLSearchParams(window.location.search);
+  if (params.get('intro') === '1' || window.location.hash === '#intro') {
+    try { sessionStorage.removeItem('cr_intro_seen'); } catch (e) { /* sin storage */ }
+  }
+})();
+
 if (skipBtn) skipBtn.addEventListener('click', skipIntro);
 
 document.addEventListener('keydown', function (e) {
