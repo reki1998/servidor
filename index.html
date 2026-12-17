@@ -22,6 +22,41 @@
   <link rel="stylesheet" href="assets/fonts.css">
   <link rel="stylesheet" href="styles.css">
   <noscript><style>.intro{display:none!important}body.is-locked{overflow:auto!important}</style></noscript>
+  <style id="smoke-anim-style">
+    /* Animación suave del humo en el fondo (fuego intacto) */
+    .bg-road svg .smoke-plume,
+    .bg-road svg [id*="smoke" i],
+    .bg-road svg [class*="smoke" i] {
+      transform-box: fill-box;
+      transform-origin: center bottom;
+      will-change: transform, opacity;
+      animation: crSmokeDrift 11s ease-in-out infinite;
+    }
+    .bg-road svg .smoke-plume--2 {
+      animation-duration: 13.5s;
+      animation-delay: -4s;
+    }
+    @keyframes crSmokeDrift {
+      0% { transform: translate3d(0, 6px, 0) scale(0.92); opacity: 0.25; }
+      45% { transform: translate3d(18px, -42px, 0) scale(1.12); opacity: 0.48; }
+      100% { transform: translate3d(34px, -96px, 0) scale(1.32); opacity: 0.08; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .bg-road svg .smoke-plume,
+      .bg-road svg [id*="smoke" i],
+      .bg-road svg [class*="smoke" i] {
+        animation: none;
+      }
+    }
+    .step-mid-wrap {
+      display: flex;
+      flex-direction: column;
+    }
+    .step-mid-wrap .step-above-title {
+      text-align: center;
+      margin-bottom: 14px;
+    }
+  </style>
 </head>
 <body class="is-locked">
 
@@ -164,7 +199,6 @@
     <section class="hero" id="inicio">
       <div class="wrap hero__inner">
         <div class="hero__copy">
-          <p class="eyebrow reveal"><i></i> Comunidad privada · Solo por invitación</p>
           <h1 class="hero__title">
             <span class="hero__title-row reveal" style="--d:.05s">CICATRIZ</span>
             <span class="hero__title-row hero__title-row--red reveal" style="--d:.16s">ROJA</span>
@@ -207,7 +241,6 @@
         <div class="bento">
           <article class="card card--big reveal" style="--d:.05s">
             <span class="card__num" aria-hidden="true">01</span>
-            <p class="card__tag"><span>01</span> La casa</p>
             <h3>No es un grupo más. Es un lugar donde importa quién entra.</h3>
             <p class="card__text">Cicatriz Roja es una comunidad privada de gente que comparte gustos, se ayuda y arma plan todos los días. Sin ruido, sin relleno, sin gente de paso.</p>
             <div class="signal" aria-hidden="true"></div>
@@ -215,7 +248,6 @@
 
           <article class="card card--wide reveal" style="--d:.12s">
             <span class="card__num" aria-hidden="true">02</span>
-            <p class="card__tag"><span>02</span> Identidad</p>
             <h3>Canales con nombre y propósito.</h3>
             <p class="card__text">Espacios por tema, roles claros y nada de caos. Encontrás tu lugar en los primeros minutos, no en la tercera semana.</p>
             <div class="chips" aria-hidden="true"><span>#reglas</span><span>#importante</span><span>#mensajes</span><span>#sugerencias</span><span>#multimedia</span><span>#canales de voz</span></div>
@@ -223,7 +255,6 @@
 
           <article class="card reveal" style="--d:.19s">
             <span class="card__num" aria-hidden="true">03</span>
-            <p class="card__tag"><span>03</span> Moderación</p>
             <h3>Reglas claras, cero drama.</h3>
             <p class="card__text">Moderación presente y criterio firme. Se cuida la buena onda.</p>
           </article>
@@ -234,27 +265,17 @@
     <!-- ============ EXPERIENCIA ============ -->
     <section class="experience" id="experiencia">
       <div class="wrap experience__inner">
-        <p class="section-label section-label--center reveal"><span>(02)</span> La experiencia</p>
         <h2 class="statement reveal" style="--d:.05s">
           <span class="statement__row statement__row--ghost">No entrás por curiosidad.</span>
           <span class="statement__row statement__row--red">Entrás porque te invitaron.</span>
         </h2>
         <p class="statement__sub reveal" style="--d:.15s">Cicatriz Roja no se llena de gente: se elige.</p>
-        <div class="statement__pillars reveal" style="--d:.22s">
-          <span>Comunidad real</span><span>Cero ruido</span><span>Con identidad</span>
-        </div>
       </div>
     </section>
 
     <!-- ============ ACCESO ============ -->
     <section class="section section--access" id="acceso">
       <div class="wrap">
-        <div class="section-head reveal">
-          <div style="text-align:center;width:100%">
-            <h2 class="section-title">Importante</h2>
-          </div>
-        </div>
-
         <div class="steps">
           <article class="step reveal" style="--d:.05s">
             <span class="step__num" aria-hidden="true">01</span>
@@ -262,13 +283,16 @@
             <h3>Copiá la invitación</h3>
             <p>Tocá el botón de copiar. El enlace queda listo en tu portapapeles.</p>
           </article>
-          <article class="step reveal" style="--d:.12s">
-            <span class="step__num" aria-hidden="true">02</span>
-            <span class="step__bar" aria-hidden="true"></span>
-            <h3>Guía de supervivencia</h3>
-            <p>Conocé las metas, visualizá tu skin en 3D y registrá tu clan.</p>
-            <a class="btn btn--ghost btn--small" href="Reglas.html">Ver guía <span aria-hidden="true">→</span></a>
-          </article>
+          <div class="step-mid-wrap reveal" style="--d:.12s">
+            <h2 class="section-title step-above-title">Importante</h2>
+            <article class="step">
+              <span class="step__num" aria-hidden="true">02</span>
+              <span class="step__bar" aria-hidden="true"></span>
+              <h3>Guía de supervivencia</h3>
+              <p>Conocé las metas, visualizá tu skin en 3D y registrá tu clan.</p>
+              <a class="btn btn--ghost btn--small" href="Reglas.html">Ver guía <span aria-hidden="true">→</span></a>
+            </article>
+          </div>
           <article class="step reveal" style="--d:.19s">
             <span class="step__num" aria-hidden="true">03</span>
             <span class="step__bar" aria-hidden="true"></span>
@@ -279,14 +303,13 @@
         </div>
 
         <div class="cta reveal">
-          <p class="cta__label"><span>Última parada</span></p>
           <h2 class="cta__title">¿ENTRÁS O TE QUEDÁS <span>MIRANDO</span>?</h2>
           <p class="cta__text">La invitación está abierta y el servidor también. Las ganas las ponés vos.</p>
           <div class="cta__actions">
             <a class="btn btn--red btn--big" href="https://discord.gg/phx9CWcKx" data-invite-link target="_blank" rel="noopener">Unirme al servidor <span aria-hidden="true">→</span></a>
             <button class="btn btn--ghost btn--big" type="button" data-copy-invite><span class="btn__label">Copiar invitación</span></button>
           </div>
-          <p class="cta__note">Al entrar aceptás las reglas de la casa.</p>
+          <p class="cta__note">Al entrar aceptás las reglas de la página.</p>
         </div>
       </div>
     </section>
@@ -314,16 +337,13 @@
       <div class="wrap">
         <div class="section-head reveal">
           <div>
-            <p class="section-label"><span>(04)</span> Inscripción</p>
             <h2 class="section-title">Tu lugar en el <em>ranking</em>.</h2>
           </div>
-          <p class="section-lead">Registrá tu nick de Minecraft, elegí tu rol y quedá en la tabla de sobrevivientes. Con ese nick también se carga tu skin en la guía de supervivencia.</p>
         </div>
 
         <div class="signup-layout">
           <article class="card signup-info reveal" style="--d:.05s">
             <span class="card__num" aria-hidden="true">04</span>
-            <p class="card__tag"><span>(04)</span> Ficha de superviviente</p>
             <h3>Qué queda registrado</h3>
             <ul class="signup-info__list">
               <li><b>Tu nick</b> en el ranking de sobrevivientes.</li>
@@ -336,7 +356,6 @@
 
           <article class="card signup-card reveal" style="--d:.12s" id="signupCard">
             <span class="card__num" aria-hidden="true">05</span>
-            <p class="card__tag"><span>📝</span> Inscripción al ranking</p>
             <h3>Registrá tu nick</h3>
 
             <div class="signup-done" id="signupDone" hidden>
