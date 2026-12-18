@@ -494,7 +494,6 @@
               <li><b>Tu skin 3D</b> en la página de reglas.</li>
             </ul>
             <p class="signup-info__note">¿Todavía no entraste al Discord? Primero copiá la invitación y unite. Después volvés a completar tu ficha.</p>
-            <a class="btn btn--ghost btn--small signup-info__btn" href="Reglas.html#metas">Ver cómo se ve tu skin <span aria-hidden="true">→</span></a>
           </article>
 
           <article class="card signup-card reveal" style="--d:.12s" id="signupCard">
@@ -510,7 +509,6 @@
                 <a class="btn btn--red btn--small" href="Reglas.html#metas">Ver mi skin</a>
                 <a class="btn btn--ghost btn--small" href="estadisticas.html">Ver ranking</a>
                 <button class="btn btn--ghost btn--small" type="button" id="signupRetry" hidden>Reenviar</button>
-                <button class="btn btn--ghost btn--small" type="button" id="signupEdit">Editar datos</button>
               </div>
             </div>
 
@@ -524,16 +522,14 @@
                 </div>
                 <div class="field">
                   <label for="insRol">Rol o clase *</label>
-                  <input type="text" id="insRol" name="rol" required maxlength="24" list="insRoles" value="Superviviente" autocomplete="off">
-                  <datalist id="insRoles">
-                    <option value="Superviviente"></option>
-                    <option value="Constructor"></option>
-                    <option value="Explorador"></option>
-                    <option value="Recolector"></option>
-                    <option value="Médico"></option>
-                    <option value="Combatiente"></option>
-                  </datalist>
-                  <p class="field__hint">Podés escribir otro si el tuyo no está en la lista.</p>
+                  <select id="insRol" name="rol" required autocomplete="off">
+                    <option value="Superviviente" selected>Superviviente</option>
+                    <option value="Agricultor">Agricultor</option>
+                    <option value="Explorador">Explorador</option>
+                    <option value="Farmer">Farmer</option>
+                    <option value="Ama de casa">Ama de casa</option>
+                  </select>
+                  <p class="field__hint">Elegí una de las opciones disponibles.</p>
                   <p class="field__error" id="insRolError" hidden></p>
                 </div>
                 <div class="field">
