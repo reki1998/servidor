@@ -76,14 +76,14 @@
       justify-content: space-between;
     }
 
-    /* Tres cajas en #acceso alineadas a la misma altura y fila; "Importante" arriba flotando sin mover las cajas */
+    /* Tres cajas en #acceso alineadas a la misma altura y fila; "Importante" arriba con margen limpio sin tocar las cajas */
     #acceso .steps {
       position: relative;
       display: grid !important;
       grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
       grid-auto-rows: 1fr !important;
       align-items: stretch !important;
-      padding-top: 56px;
+      padding-top: 86px;
     }
     #acceso .steps > .step,
     #acceso .steps > .step-mid-wrap > .step {
@@ -99,7 +99,7 @@
     }
     .step-mid-wrap .step-above-title {
       position: absolute;
-      top: -54px;
+      top: -78px;
       left: 50%;
       transform: translateX(-50%);
       width: max-content;
@@ -110,10 +110,10 @@
       #acceso .steps {
         grid-template-columns: minmax(0, 1fr) !important;
         grid-auto-rows: auto !important;
-        padding-top: 48px;
+        padding-top: 76px;
       }
       .step-mid-wrap .step-above-title {
-        top: -42px;
+        top: -68px;
       }
     }
 
@@ -397,15 +397,15 @@
 
           <article class="card card--wide reveal" style="--d:.12s">
             <span class="card__num" aria-hidden="true">02</span>
-            <h3>Canales con nombre y propósito.</h3>
-            <p class="card__text">Espacios por tema, roles claros y nada de caos. Encontrás tu lugar en los primeros minutos, no en la tercera semana.</p>
+            <h3>Canales de Voz</h3>
+            <p class="card__text">a cada usuario se le dara un rango dependiendo el clan que se registren y acorde a ello se les indicara que canal de voz van a pertenecer.<br>si no esta en ningun clan lo mas probable esque no sobreviva...</p>
             <div class="chips" aria-hidden="true"><span>#reglas</span><span>#importante</span><span>#mensajes</span><span>#sugerencias</span><span>#multimedia</span><span>#canales de voz</span></div>
           </article>
 
           <article class="card card--wide reveal" style="--d:.19s">
             <span class="card__num" aria-hidden="true">03</span>
-            <h3>Reglas claras, cero drama.</h3>
-            <p class="card__text">Moderación presente y criterio firme. Se cuida la buena onda.</p>
+            <h3>Reglas</h3>
+            <p class="card__text">Respeto ante todo, Sin spam ni flood, Usá cada canal para lo suyo Nick claro.</p>
           </article>
         </div>
       </div>
@@ -601,6 +601,7 @@
 
   <script>
     (function () {
+      // Fecha objetivo exacta basada en hora real de Argentina (-03:00): 26/12/2026 a las 18:00
       const TARGET_MS = Date.parse("2026-12-26T18:00:00-03:00");
       const box = document.getElementById("serverUnlockTimer");
       const dEl = document.getElementById("crDays");
