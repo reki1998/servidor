@@ -663,19 +663,25 @@ if (intro) {
   const form = document.getElementById('formInscripcion');
   if (!form) return;
 
+  const ROLES_PERMITIDOS = ['Superviviente', 'Agricultor', 'Explorador', 'Farmer', 'Ama de casa'];
+
   const statusEl = document.getElementById('insFormStatus');
   const doneBox = document.getElementById('signupDone');
   const doneNick = document.getElementById('signupDoneNick');
   const doneMeta = document.getElementById('signupDoneMeta');
   const doneStatus = document.getElementById('signupDoneStatus');
   const retryBtn = document.getElementById('signupRetry');
-  const editBtn = document.getElementById('signupEdit');
   const nickInput = document.getElementById('insNick');
   const rolInput = document.getElementById('insRol');
   const discordInput = document.getElementById('insDiscord');
   const honey = document.getElementById('insWebsite');
 
   let enviando = false;
+
+  function normalizarRol(valor) {
+    const limpio = String(valor || '').trim();
+    return ROLES_PERMITIDOS.indexOf(limpio) !== -1 ? limpio : 'Superviviente';
+  }
 
   function leerPerfil() {
     try {
@@ -716,7 +722,7 @@ if (intro) {
     form.hidden = true;
     doneBox.hidden = false;
     if (doneNick) doneNick.textContent = perfil.nick;
-    const partes = [perfil.rol || 'Superviviente'];
+    const partes = [normalizarRol(perfil.rol)];
     if (perfil.discord) partes.push('Discord: ' + perfil.discord);
     if (perfil.clan) partes.push('Clan: ' + perfil.clan);
     if (doneMeta) doneMeta.textContent = partes.join(' · ');
@@ -853,7 +859,8 @@ if (intro) {
 
     let valido = true;
     const nick = (nickInput.value || '').trim();
-    const rol = ((rolInput.value || '').trim() || 'Superviviente');
+    const rolRaw = (rolInput.value || '').trim();
+    const rol = normalizarRol(rolRaw);
     const discord = (discordInput.value || '').trim().replace(/^@+/, '');
 
     if (!/^[A-Za-z0-9_]{3,16}$/.test(nick)) {
@@ -861,8 +868,8 @@ if (intro) {
       valido = false;
     } else setError(nickInput, '');
 
-    if (rol.length < 2 || rol.length > 24) {
-      setError(rolInput, 'Escribí un rol de hasta 24 caracteres.');
+    if (ROLES_PERMITIDOS.indexOf(rolRaw) === -1) {
+      setError(rolInput, 'Elegí un rol válido de la lista.');
       valido = false;
     } else setError(rolInput, '');
 
@@ -898,16 +905,8 @@ if (intro) {
   [nickInput, rolInput, discordInput].forEach(function (input) {
     if (!input) return;
     input.addEventListener('input', function () { setError(input, ''); });
+    input.addEventListener('change', function () { setError(input, ''); });
   });
-
-  if (editBtn) {
-    editBtn.addEventListener('click', function () {
-      if (doneBox) doneBox.hidden = true;
-      form.hidden = false;
-      mostrarEstado(statusEl, '', '');
-      if (nickInput) nickInput.focus();
-    });
-  }
 
   if (retryBtn) {
     retryBtn.addEventListener('click', function () {
@@ -918,10 +917,11 @@ if (intro) {
 
   const guardado = leerPerfil();
   if (guardado && guardado.nick) {
+    const rolGuardado = normalizarRol(guardado.rol);
     if (nickInput) nickInput.value = guardado.nick;
-    if (rolInput) rolInput.value = guardado.rol || 'Superviviente';
+    if (rolInput) rolInput.value = rolGuardado;
     if (discordInput) discordInput.value = guardado.discord || '';
-    mostrarFicha(guardado, '', '');
+    mostrarFicha(Object.assign({}, guardado, { rol: rolGuardado }), '', '');
     if (guardado.sincronizado) {
       mostrarEstado(doneStatus, '✅ Ficha registrada y sincronizada con el ranking.', 'ok');
     } else {
