@@ -56,6 +56,25 @@
       text-align: center;
       margin-bottom: 14px;
     }
+    /* Tres cajas de #servidor apiladas una abajo de la otra con el mismo tamaño */
+    #servidor .bento {
+      display: grid !important;
+      grid-template-columns: minmax(0, 1fr) !important;
+      grid-auto-rows: 1fr !important;
+      gap: 20px !important;
+      max-width: 820px;
+      margin: 0 auto;
+    }
+    #servidor .bento > .card {
+      grid-column: 1 / -1 !important;
+      grid-row: auto !important;
+      width: 100% !important;
+      height: 100% !important;
+      min-height: 230px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
   </style>
 </head>
 <body class="is-locked">
@@ -454,3 +473,4 @@
   <script src="app.js"></script>
 </body>
 </html>
+
